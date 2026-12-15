@@ -17,8 +17,6 @@
  *                      99       (valor)
  *            Saída:    Elemento inserido usando recursao!
  *                      Vetor: 10 20 99 30 40 50
- * Compilar : g++ -std=c++11 -Wall -Wextra remove-e-insere.cpp -o remove-e-insere
- * Executar : ./remove-e-insere   (Windows: remove-e-insere.exe)
  */
 
 #include <iostream>

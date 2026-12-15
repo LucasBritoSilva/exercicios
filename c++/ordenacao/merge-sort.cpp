@@ -8,8 +8,6 @@
  * Saída    : o vetor antes e depois da ordenação.
  * Exemplo  : Antes:  5 2 8 1 4
  *            Depois: 1 2 4 5 8
- * Compilar : g++ -std=c++11 -Wall -Wextra merge-sort.cpp -o merge-sort
- * Executar : ./merge-sort   (Windows: merge-sort.exe)
  */
 
 #include <iostream>

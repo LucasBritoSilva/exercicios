@@ -2,7 +2,6 @@
  * Verifica se duas listas têm os mesmos valores na mesma ordem.
  * Entrada: tamanhos e valores das duas listas.
  * Saída: informa se os conteúdos são iguais.
- * Compilar: g++ -std=c++11 -Wall -Wextra listas-mesmo-conteudo.cpp -o listas-mesmo-conteudo
  */
 #include <iostream>
 using namespace std;

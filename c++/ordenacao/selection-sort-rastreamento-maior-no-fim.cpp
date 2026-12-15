@@ -14,8 +14,6 @@
  *            Passo 3: maior = 5 (posicao 1) vai para a posicao 2 -> 4 2 5 7 9
  *            Passo 4: maior = 4 (posicao 0) vai para a posicao 1 -> 2 4 5 7 9
  *            Vetor ordenado: 2 4 5 7 9
- * Compilar : g++ -std=c++11 -Wall -Wextra selection-sort-rastreamento-maior-no-fim.cpp -o selection-sort-rastreamento-maior-no-fim
- * Executar : ./selection-sort-rastreamento-maior-no-fim   (Windows: selection-sort-rastreamento-maior-no-fim.exe)
  */
 
 #include <iostream>

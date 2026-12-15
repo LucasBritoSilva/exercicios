@@ -9,8 +9,6 @@
  *            O resultado precisa caber em um long long (cerca de 9,2 x 10^18).
  * Saída    : o valor de x^n.
  * Exemplo  : Entrada: base 2, expoente 10  ->  Saída: 2^10 = 1024
- * Compilar : g++ -std=c++11 -Wall -Wextra potencia-eficiente.cpp -o potencia-eficiente
- * Executar : ./potencia-eficiente   (Windows: potencia-eficiente.exe)
  */
 
 #include <iostream>

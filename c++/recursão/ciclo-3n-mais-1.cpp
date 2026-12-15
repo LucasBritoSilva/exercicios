@@ -12,8 +12,6 @@
  *                     Quantidade de numeros: 9
  *                     Versao recursiva: 6 3 10 5 16 8 4 2 1
  *                     Quantidade de numeros: 9
- * Compilar : g++ -std=c++11 -Wall -Wextra ciclo-3n-mais-1.cpp -o ciclo-3n-mais-1
- * Executar : ./ciclo-3n-mais-1   (Windows: ciclo-3n-mais-1.exe)
  */
 
 #include <iostream>

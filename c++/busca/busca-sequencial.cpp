@@ -10,8 +10,6 @@
  *            aviso de que ele não está no vetor.
  * Exemplo  : Entrada: 23  ->  23 foi encontrado na posicao 4.
  *            Entrada: 99  ->  99 nao foi encontrado no vetor.
- * Compilar : g++ -std=c++11 -Wall -Wextra busca-sequencial.cpp -o busca-sequencial
- * Executar : ./busca-sequencial   (Windows: busca-sequencial.exe)
  */
 
 #include <iostream>

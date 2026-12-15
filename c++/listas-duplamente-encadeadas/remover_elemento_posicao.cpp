@@ -10,8 +10,6 @@
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
  *            Saída:    Antes: 4 2 8 1 
  *                      Depois: 4 2 1 
- * Compilar : g++ -std=c++11 -Wall -Wextra 03_remover_elemento_posicao.cpp -o 03_remover_elemento_posicao
- * Executar : ./03_remover_elemento_posicao   (Windows: 03_remover_elemento_posicao.exe)
  */
 #include <iostream>
 using namespace std;

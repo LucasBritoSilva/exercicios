@@ -13,8 +13,6 @@
  *            Entrada:  3
  *                      1 3 2
  *            Saída:    Resultado: NAO ORDENADO
- * Compilar : g++ -std=c++11 -Wall -Wextra verifica-vetor-ordenado.cpp -o verifica-vetor-ordenado
- * Executar : ./verifica-vetor-ordenado   (Windows: verifica-vetor-ordenado.exe)
  */
 
 #include <iostream>

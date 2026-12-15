@@ -2,7 +2,6 @@
  * Soma os nós simétricos de uma lista com quantidade par de nós.
  * Entrada: quantidade par e os valores da lista.
  * Saída: lista com as somas, na ordem da primeira metade.
- * Compilar: g++ -std=c++11 -Wall -Wextra soma-valores-simetricos.cpp -o soma-valores-simetricos
  */
 #include <iostream>
 using namespace std;

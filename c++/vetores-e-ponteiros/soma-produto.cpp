@@ -14,8 +14,6 @@
  *                      2 2 1 5
  *            Saída:    Pares em que a soma eh maior que o produto: 1
  *                      Pares em que o produto eh maior que a soma: 0
- * Compilar : g++ -std=c++11 -Wall -Wextra soma-produto.cpp -o soma-produto
- * Executar : ./soma-produto   (Windows: soma-produto.exe)
  */
 
 #include <iostream>

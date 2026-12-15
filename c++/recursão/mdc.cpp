@@ -7,8 +7,6 @@
  * Entrada  : dois inteiros positivos x e n, separados por espaço ou Enter.
  * Saída    : o MDC de x e n.
  * Exemplo  : Entrada: 12 8  ->  Saída: MDC(12, 8) = 4
- * Compilar : g++ -std=c++11 -Wall -Wextra mdc.cpp -o mdc
- * Executar : ./mdc   (Windows: mdc.exe)
  */
 
 #include <iostream>

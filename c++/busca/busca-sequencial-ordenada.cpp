@@ -10,8 +10,6 @@
  * Exemplo  : Entrada: 20 -> k = 1: 20 foi encontrado nessa posicao.
  *            Entrada: 25 -> k = 3: 25 nao esta no vetor; seria inserido nessa posicao.
  *            Entrada: 50 -> k = 5: 50 nao esta no vetor; seria inserido nessa posicao.
- * Compilar : g++ -std=c++11 -Wall -Wextra busca-sequencial-ordenada.cpp -o busca-sequencial-ordenada
- * Executar : ./busca-sequencial-ordenada   (Windows: busca-sequencial-ordenada.exe)
  */
 
 #include <iostream>

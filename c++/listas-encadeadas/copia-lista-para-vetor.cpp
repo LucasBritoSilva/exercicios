@@ -2,7 +2,6 @@
  * Copia os valores de uma lista para um vector.
  * Entrada: quantidade de nós e seus valores.
  * Saída: valores copiados para o vector.
- * Compilar: g++ -std=c++11 -Wall -Wextra copia-lista-para-vetor.cpp -o copia-lista-para-vetor
  */
 #include <iostream>
 #include <vector>

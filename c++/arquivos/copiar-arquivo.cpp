@@ -10,8 +10,6 @@
  * Entrada  : nenhuma digitada; o programa lê o arquivo original.txt.
  * Saída    : o arquivo copia.txt e a mensagem "Arquivo copiado!".
  *            Se original.txt não existir, o programa avisa e termina.
- * Compilar : g++ -std=c++11 -Wall -Wextra copiar-arquivo.cpp -o copiar-arquivo
- * Executar : ./copiar-arquivo   (Windows: copiar-arquivo.exe)
  */
 
 #include <cstdio>      // fopen, fclose, fgetc, fputc

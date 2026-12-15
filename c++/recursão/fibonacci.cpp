@@ -9,8 +9,6 @@
  *            repete muitos cálculos e fica muito lenta para valores maiores.)
  * Saída    : o valor do i-ésimo número de Fibonacci.
  * Exemplo  : Entrada: 10  ->  Saída: Fibonacci(10) = 55
- * Compilar : g++ -std=c++11 -Wall -Wextra fibonacci.cpp -o fibonacci
- * Executar : ./fibonacci   (Windows: fibonacci.exe)
  */
 
 #include <iostream>

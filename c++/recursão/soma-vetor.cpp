@@ -11,8 +11,6 @@
  * Exemplo  : Entrada:  3
  *                      1.5 2.5 3
  *            Saída:    Soma dos elementos: 7
- * Compilar : g++ -std=c++11 -Wall -Wextra soma-vetor.cpp -o soma-vetor
- * Executar : ./soma-vetor   (Windows: soma-vetor.exe)
  */
 
 #include <iostream>

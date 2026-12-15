@@ -16,8 +16,6 @@
  *            2ª fração: numerador 1, denominador 3   (1/3)
  *            Operação : 1 (somar)
  *            Saída    : Resultado: 5/6
- * Compilar : g++ -std=c++11 -Wall -Wextra calculadora-fracao.cpp -o calculadora-fracao
- * Executar : ./calculadora-fracao   (Windows: calculadora-fracao.exe)
  */
 
 #include <iostream>

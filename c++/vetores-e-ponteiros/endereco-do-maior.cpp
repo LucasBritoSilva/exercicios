@@ -13,8 +13,6 @@
  *            Saída:    Maior elemento: 9
  *                      Posicao no vetor: 1 (a contagem comeca em 0)
  *                      Endereco de memoria: 0x7ffc29f3c224
- * Compilar : g++ -std=c++11 -Wall -Wextra endereco-do-maior.cpp -o endereco-do-maior
- * Executar : ./endereco-do-maior   (Windows: endereco-do-maior.exe)
  */
 
 #include <iostream>

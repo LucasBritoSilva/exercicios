@@ -9,8 +9,6 @@
  * Exemplo  : (trecho final da saída)
  *            Vetor ordenado: 1 2 3 6 7 9
  *            Total de comparacoes: 10
- * Compilar : g++ -std=c++11 -Wall -Wextra merge-sort-rastreamento.cpp -o merge-sort-rastreamento
- * Executar : ./merge-sort-rastreamento   (Windows: merge-sort-rastreamento.exe)
  */
 
 #include <iostream>

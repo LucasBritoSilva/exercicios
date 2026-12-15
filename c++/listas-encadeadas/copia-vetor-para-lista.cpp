@@ -2,7 +2,6 @@
  * Acrescenta os valores de um vetor ao final de uma lista.
  * Entrada: tamanho e valores do vetor.
  * Saída: lista resultante.
- * Compilar: g++ -std=c++11 -Wall -Wextra copia-vetor-para-lista.cpp -o copia-vetor-para-lista
  */
 #include <iostream>
 using namespace std;

@@ -12,8 +12,6 @@
  *                      3        (numero procurado)
  *                      1, 2, 3, 4, 5   (um elemento por vez)
  *            Saída:    O numero 3 esta no vetor.
- * Compilar : g++ -std=c++11 -Wall -Wextra existe-recursivo.cpp -o existe-recursivo
- * Executar : ./existe-recursivo   (Windows: existe-recursivo.exe)
  */
 
 #include <iostream>

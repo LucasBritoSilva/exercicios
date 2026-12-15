@@ -11,8 +11,6 @@
  *            aviso de que ele não está no vetor.
  * Exemplo  : Entrada: 23  ->  23 foi encontrado na posicao 4.
  *            Entrada: 99  ->  99 nao foi encontrado no vetor.
- * Compilar : g++ -std=c++11 -Wall -Wextra busca-sequencial-recursiva.cpp -o busca-sequencial-recursiva
- * Executar : ./busca-sequencial-recursiva   (Windows: busca-sequencial-recursiva.exe)
  */
 
 #include <iostream>

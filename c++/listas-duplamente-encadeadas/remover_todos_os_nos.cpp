@@ -10,8 +10,6 @@
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
  *            Saída:    Antes: 4 2 8 1 
  *                      Depois: 
- * Compilar : g++ -std=c++11 -Wall -Wextra 01_remover_todos_os_nos.cpp -o 01_remover_todos_os_nos
- * Executar : ./01_remover_todos_os_nos   (Windows: 01_remover_todos_os_nos.exe)
  */
 #include <iostream>
 using namespace std;

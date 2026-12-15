@@ -10,8 +10,6 @@
  *                      5 4 3 2 1
  *            Saída:    Vetor ordenado: 1 2 3 4 5
  *                      Trocas: 10
- * Compilar : g++ -std=c++11 -Wall -Wextra bubble-sort-contar-trocas.cpp -o bubble-sort-contar-trocas
- * Executar : ./bubble-sort-contar-trocas   (Windows: bubble-sort-contar-trocas.exe)
  */
 
 #include <iostream>

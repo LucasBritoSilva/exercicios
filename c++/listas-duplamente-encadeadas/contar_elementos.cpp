@@ -11,8 +11,6 @@
  *            Saída:    Antes: 4 2 8 1 
  *                      Quantidade: 4
  *                      Depois: 4 2 8 1 
- * Compilar : g++ -std=c++11 -Wall -Wextra 06_contar_elementos.cpp -o 06_contar_elementos
- * Executar : ./06_contar_elementos   (Windows: 06_contar_elementos.exe)
  */
 #include <iostream>
 using namespace std;

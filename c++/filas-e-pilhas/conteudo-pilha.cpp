@@ -12,8 +12,6 @@
  * Saída    : o conteúdo da pilha (do topo para a base) após cada operação.
  * Exemplo  : Opção 1 -> ... desempilha() = 9  Pilha (topo -> base): 5
  *                       Conteudo final da pilha: 5
- * Compilar : g++ -std=c++11 -Wall -Wextra conteudo-pilha.cpp -o conteudo-pilha
- * Executar : ./conteudo-pilha   (Windows: conteudo-pilha.exe)
  */
 #include <iomanip>
 #include <iostream>

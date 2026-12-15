@@ -2,7 +2,6 @@
  * Move o primeiro nó de uma lista para o final.
  * Entrada: quantidade de valores e os valores.
  * Saída: lista rotacionada uma posição à esquerda.
- * Compilar: g++ -std=c++11 -Wall -Wextra rotaciona-lista.cpp -o rotaciona-lista
  */
 #include <iostream>
 using namespace std;

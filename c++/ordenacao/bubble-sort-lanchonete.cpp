@@ -8,8 +8,6 @@
  * Saída    : o vetor de vendas antes e depois da ordenação.
  * Exemplo  : Vendas originais: 4 3 1 5 6 7
  *            Vendas ordenadas: 1 3 4 5 6 7
- * Compilar : g++ -std=c++11 -Wall -Wextra bubble-sort-lanchonete.cpp -o bubble-sort-lanchonete
- * Executar : ./bubble-sort-lanchonete   (Windows: bubble-sort-lanchonete.exe)
  */
 
 #include <iostream>

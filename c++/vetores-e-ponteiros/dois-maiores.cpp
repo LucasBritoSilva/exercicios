@@ -12,8 +12,6 @@
  *                      3 9 7 5
  *            Saída:    O maior numero eh: 9
  *                      O segundo maior numero eh: 7
- * Compilar : g++ -std=c++11 -Wall -Wextra dois-maiores.cpp -o dois-maiores
- * Executar : ./dois-maiores   (Windows: dois-maiores.exe)
  */
 
 #include <iostream>

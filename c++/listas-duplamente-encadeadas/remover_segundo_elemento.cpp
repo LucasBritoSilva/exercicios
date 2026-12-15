@@ -10,8 +10,6 @@
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
  *            Saída:    Antes: 4 2 8 1 
  *                      Depois: 4 8 1 
- * Compilar : g++ -std=c++11 -Wall -Wextra 04_remover_segundo_elemento.cpp -o 04_remover_segundo_elemento
- * Executar : ./04_remover_segundo_elemento   (Windows: 04_remover_segundo_elemento.exe)
  */
 #include <iostream>
 using namespace std;

@@ -11,8 +11,6 @@
  * Exemplo  : Entrada: base 2, expoente 10
  *            Saída:   Versao iterativa: 2^10 = 1024
  *                     Versao recursiva: 2^10 = 1024
- * Compilar : g++ -std=c++11 -Wall -Wextra potencia.cpp -o potencia
- * Executar : ./potencia   (Windows: potencia.exe)
  */
 
 #include <iostream>

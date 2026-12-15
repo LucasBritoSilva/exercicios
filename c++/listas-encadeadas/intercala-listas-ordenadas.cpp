@@ -2,7 +2,6 @@
  * Intercala duas listas ordenadas, reutilizando e consumindo seus nós.
  * Entrada: tamanhos e valores ordenados das duas listas.
  * Saída: lista resultante em ordem crescente.
- * Compilar: g++ -std=c++11 -Wall -Wextra intercala-listas-ordenadas.cpp -o intercala-listas-ordenadas
  */
 #include <iostream>
 using namespace std;

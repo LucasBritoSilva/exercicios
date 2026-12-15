@@ -11,8 +11,6 @@
  *                      5 4 3 2 1
  *            Saída:    Vetor ordenado: 1 2 3 4 5
  *                      Total de deslocamentos: 10
- * Compilar : g++ -std=c++11 -Wall -Wextra insertion-sort-contar-deslocamentos.cpp -o insertion-sort-contar-deslocamentos
- * Executar : ./insertion-sort-contar-deslocamentos   (Windows: insertion-sort-contar-deslocamentos.exe)
  */
 
 #include <iostream>

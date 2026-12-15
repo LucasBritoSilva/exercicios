@@ -10,8 +10,6 @@
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
  *            Saída:    Antes: 4 2 8 1 
  *                      Depois: 1 2 4 8 
- * Compilar : g++ -std=c++11 -Wall -Wextra 08_bubble_sort.cpp -o 08_bubble_sort
- * Executar : ./08_bubble_sort   (Windows: 08_bubble_sort.exe)
  */
 #include <iostream>
 using namespace std;

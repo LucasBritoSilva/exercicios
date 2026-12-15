@@ -2,7 +2,6 @@
  * Busca um valor em uma lista ordenada crescente.
  * Entrada: quantidade, valores ordenados e valor procurado.
  * Saída: informa se o valor foi encontrado.
- * Compilar: g++ -std=c++11 -Wall -Wextra busca-ordenada.cpp -o busca-ordenada
  */
 #include <iostream>
 using namespace std;

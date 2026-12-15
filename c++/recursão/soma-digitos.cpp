@@ -7,8 +7,6 @@
  * Entrada  : um número inteiro n >= 0.
  * Saída    : a soma dos dígitos de n.
  * Exemplo  : Entrada: 12345  ->  Saída: Soma dos digitos de 12345 = 15
- * Compilar : g++ -std=c++11 -Wall -Wextra soma-digitos.cpp -o soma-digitos
- * Executar : ./soma-digitos   (Windows: soma-digitos.exe)
  */
 
 #include <iostream>

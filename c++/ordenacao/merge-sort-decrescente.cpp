@@ -10,8 +10,6 @@
  * Saída    : o vetor antes e depois da ordenação.
  * Exemplo  : Antes:  8 3 6 2 7 1 5 4
  *            Depois: 8 7 6 5 4 3 2 1
- * Compilar : g++ -std=c++11 -Wall -Wextra merge-sort-decrescente.cpp -o merge-sort-decrescente
- * Executar : ./merge-sort-decrescente   (Windows: merge-sort-decrescente.exe)
  */
 
 #include <iostream>

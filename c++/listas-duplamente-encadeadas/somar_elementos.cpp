@@ -11,8 +11,6 @@
  *            Saída:    Antes: 4 2 8 1 
  *                      Soma: 15
  *                      Depois: 4 2 8 1 
- * Compilar : g++ -std=c++11 -Wall -Wextra 05_somar_elementos.cpp -o 05_somar_elementos
- * Executar : ./05_somar_elementos   (Windows: 05_somar_elementos.exe)
  */
 #include <iostream>
 using namespace std;

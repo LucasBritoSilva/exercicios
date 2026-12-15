@@ -13,8 +13,6 @@
  * Saída    : o conteúdo da fila (do início para o fim) após cada operação.
  * Exemplo  : Opção 1 -> ... desenfileira() = 6  Fila (inicio -> fim): 4
  *                       Conteudo final da fila: 4
- * Compilar : g++ -std=c++11 -Wall -Wextra conteudo-fila.cpp -o conteudo-fila
- * Executar : ./conteudo-fila   (Windows: conteudo-fila.exe)
  */
 #include <iomanip>
 #include <iostream>

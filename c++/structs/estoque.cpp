@@ -20,8 +20,6 @@
  *            Busca: Feijao | Índice: 1 | Percentual: 10
  *            Saída (resumo): Valor total em estoque: R$ 101.75
  *                            Novo preco de Feijao: R$ 7.70
- * Compilar : g++ -std=c++11 -Wall -Wextra estoque.cpp -o estoque
- * Executar : ./estoque   (Windows: estoque.exe)
  */
 
 #include <iomanip>     // fixed e setprecision: preços com 2 casas decimais

@@ -11,8 +11,6 @@
  *            Saída:    Antes: 4 2 8 1 
  *                      Copia: 4 2 8 1 
  *                      Depois: 4 2 8 1 
- * Compilar : g++ -std=c++11 -Wall -Wextra 07_copiar_lista.cpp -o 07_copiar_lista
- * Executar : ./07_copiar_lista   (Windows: 07_copiar_lista.exe)
  */
 #include <iostream>
 using namespace std;

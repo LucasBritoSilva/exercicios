@@ -2,7 +2,6 @@
  * Encontra o menor valor de uma lista simplesmente encadeada.
  * Entrada: quantidade de nós e seus valores.
  * Saída: valor mínimo da lista.
- * Compilar: g++ -std=c++11 -Wall -Wextra encontra-menor.cpp -o encontra-menor
  */
 #include <iostream>
 using namespace std;

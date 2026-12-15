@@ -11,8 +11,6 @@
  *                      3 9 -2 7
  *            Saída:    Maior elemento: 9
  *                      Menor elemento: -2
- * Compilar : g++ -std=c++11 -Wall -Wextra maior-menor.cpp -o maior-menor
- * Executar : ./maior-menor   (Windows: maior-menor.exe)
  */
 
 #include <iostream>

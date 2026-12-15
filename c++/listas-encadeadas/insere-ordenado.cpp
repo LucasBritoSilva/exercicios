@@ -2,7 +2,6 @@
  * Insere um valor em uma lista mantendo a ordem crescente.
  * Entrada: quantidade, valores e novo valor.
  * Saída: lista ordenada após a inserção.
- * Compilar: g++ -std=c++11 -Wall -Wextra insere-ordenado.cpp -o insere-ordenado
  */
 #include <iostream>
 using namespace std;

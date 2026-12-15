@@ -2,7 +2,6 @@
  * Remove a primeira ocorrência de um valor em uma lista ordenada.
  * Entrada: quantidade, valores ordenados e valor a remover.
  * Saída: lista após a remoção.
- * Compilar: g++ -std=c++11 -Wall -Wextra remove-ordenado.cpp -o remove-ordenado
  */
 #include <iostream>
 using namespace std;

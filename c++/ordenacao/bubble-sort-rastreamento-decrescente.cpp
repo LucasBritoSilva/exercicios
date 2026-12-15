@@ -13,8 +13,6 @@
  *            Passagem 3: 5 4 3 1
  *            Comparacoes: 6
  *            Trocas: 3
- * Compilar : g++ -std=c++11 -Wall -Wextra bubble-sort-rastreamento-decrescente.cpp -o bubble-sort-rastreamento-decrescente
- * Executar : ./bubble-sort-rastreamento-decrescente   (Windows: bubble-sort-rastreamento-decrescente.exe)
  */
 
 #include <iostream>

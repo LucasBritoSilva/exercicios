@@ -2,7 +2,6 @@
  * Conta os nós de uma lista simplesmente encadeada.
  * Entrada: quantidade de valores e os valores.
  * Saída: quantidade de nós.
- * Compilar: g++ -std=c++11 -Wall -Wextra conta-nos.cpp -o conta-nos
  */
 #include <iostream>
 using namespace std;

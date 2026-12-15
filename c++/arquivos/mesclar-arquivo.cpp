@@ -15,8 +15,6 @@
  * Exemplo  : arquivo1.txt = "um tres cinco"
  *            arquivo2.txt = "dois quatro"
  *            mesclado.txt = "um dois tres quatro cinco"
- * Compilar : g++ -std=c++11 -Wall -Wextra mesclar-arquivo.cpp -o mesclar-arquivo
- * Executar : ./mesclar-arquivo   (Windows: mesclar-arquivo.exe)
  */
 
 #include <cstdio>      // fopen, fclose, fscanf, fprintf

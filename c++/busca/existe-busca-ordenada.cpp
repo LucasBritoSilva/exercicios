@@ -9,8 +9,6 @@
  * Saída    : informa se x existe e qual valor existe() devolveu.
  * Exemplo  : Entrada: 8  ->  8 existe no vetor (existe() devolveu 1).
  *            Entrada: 5  ->  5 nao existe no vetor (existe() devolveu 0).
- * Compilar : g++ -std=c++11 -Wall -Wextra existe-busca-binaria.cpp -o existe-busca-binaria
- * Executar : ./existe-busca-binaria   (Windows: existe-busca-binaria.exe)
  */
 
 #include <iostream>

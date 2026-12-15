@@ -11,8 +11,6 @@
  *            o programa é executado, e uma mensagem de confirmação.
  * Exemplo  : minusculo.txt -> Meu segundo teste com arquivos
  *            maiusculo.txt -> MEU SEGUNDO TESTE COM ARQUIVOS
- * Compilar : g++ -std=c++11 -Wall -Wextra converter-maiusculo-linha.cpp -o converter-maiusculo-linha
- * Executar : ./converter-maiusculo-linha   (Windows: converter-maiusculo-linha.exe)
  */
 
 #include <cctype>      // toupper: transforma uma letra em maiúscula

@@ -19,8 +19,6 @@
  *            Chamado com código 103 -> "ERRO: ja existe um chamado com o codigo 103"
  *            Busca 104 -> dados do chamado | Busca 999 -> nao localizado
  *            Atendidos: 106, 105, 104 | Pendentes: 103, 102, 101
- * Compilar : g++ -std=c++11 -Wall -Wextra pilha-chamados.cpp -o pilha-chamados
- * Executar : ./pilha-chamados   (Windows: pilha-chamados.exe)
  */
 #include <iomanip>
 #include <iostream>

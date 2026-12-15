@@ -17,8 +17,6 @@
  *                      8
  *            Saída:    Vetor ordenado: 1 2 3 5 8
  *                      Numero 8 encontrado na posicao 4 (a contagem comeca em 0).
- * Compilar : g++ -std=c++11 -Wall -Wextra ordenacao-e-busca.cpp -o ordenacao-e-busca
- * Executar : ./ordenacao-e-busca   (Windows: ordenacao-e-busca.exe)
  */
 
 #include <iostream>

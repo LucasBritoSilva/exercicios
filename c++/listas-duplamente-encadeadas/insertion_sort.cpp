@@ -10,8 +10,6 @@
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
  *            Saída:    Antes: 4 2 8 1 
  *                      Depois: 1 2 4 8 
- * Compilar : g++ -std=c++11 -Wall -Wextra 10_insertion_sort.cpp -o 10_insertion_sort
- * Executar : ./10_insertion_sort   (Windows: 10_insertion_sort.exe)
  */
 #include <iostream>
 using namespace std;

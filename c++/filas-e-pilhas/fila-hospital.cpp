@@ -15,8 +15,6 @@
  * Exemplo  : Pacientes: Ana (prioridade 3), Bruno (1), Carla (2), Davi (3)
  *            Atendidos: Ana e Bruno
  *            Fila final: Carla, Davi
- * Compilar : g++ -std=c++11 -Wall -Wextra fila-hospital.cpp -o fila-hospital
- * Executar : ./fila-hospital   (Windows: fila-hospital.exe)
  */
 #include <iostream>
 #include <string>

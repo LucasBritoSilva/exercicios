@@ -14,8 +14,6 @@
  * Exemplo  : Incluir: Ana Souza / 000.000.000-00 / 3000 / 65
  *            Listar:  IR: Isento
  *                     Aposentadoria: Aposentado
- * Compilar : g++ -std=c++11 -Wall -Wextra sistema-cadastro.cpp -o sistema-cadastro
- * Executar : ./sistema-cadastro   (Windows: sistema-cadastro.exe)
  */
 
 #include <iostream>

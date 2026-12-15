@@ -8,8 +8,6 @@
  * Saída    : o piso de log2(n).
  * Exemplo  : Entrada: 8   ->  Saída: piso(log2(8)) = 3
  *            Entrada: 10  ->  Saída: piso(log2(10)) = 3
- * Compilar : g++ -std=c++11 -Wall -Wextra piso-log2.cpp -o piso-log2
- * Executar : ./piso-log2   (Windows: piso-log2.exe)
  */
 
 #include <iostream>

@@ -2,7 +2,6 @@
  * Inverte a ordem dos nós de uma lista.
  * Entrada: quantidade de valores e os valores.
  * Saída: lista invertida.
- * Compilar: g++ -std=c++11 -Wall -Wextra inverte-lista.cpp -o inverte-lista
  */
 #include <iostream>
 using namespace std;

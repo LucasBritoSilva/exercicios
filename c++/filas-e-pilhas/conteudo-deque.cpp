@@ -13,8 +13,6 @@
  * Saída    : o conteúdo do deque (do começo para o fim) após cada operação.
  * Exemplo  : Opção 1 -> ... removeFim() = 8  Deque (comeco -> fim): 3
  *                       Conteudo final do deque: 3
- * Compilar : g++ -std=c++11 -Wall -Wextra conteudo-deque.cpp -o conteudo-deque
- * Executar : ./conteudo-deque   (Windows: conteudo-deque.exe)
  */
 #include <iomanip>
 #include <iostream>

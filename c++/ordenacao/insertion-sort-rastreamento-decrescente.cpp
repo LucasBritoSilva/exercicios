@@ -12,8 +12,6 @@
  *            Passo 3: chave 9 inserida na posicao 0 -> 9 8 5 3 1
  *            Passo 4: chave 1 inserida na posicao 4 -> 9 8 5 3 1
  *            Deslocamentos: 5
- * Compilar : g++ -std=c++11 -Wall -Wextra insertion-sort-rastreamento-decrescente.cpp -o insertion-sort-rastreamento-decrescente
- * Executar : ./insertion-sort-rastreamento-decrescente   (Windows: insertion-sort-rastreamento-decrescente.exe)
  */
 
 #include <iostream>

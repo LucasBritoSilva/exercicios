@@ -9,8 +9,6 @@
  * Saída    : o vetor antes e depois da ordenação.
  * Exemplo  : Antes:  5 2 8 1 4
  *            Depois: 1 2 4 5 8
- * Compilar : g++ -std=c++11 -Wall -Wextra quick-sort.cpp -o quick-sort
- * Executar : ./quick-sort   (Windows: quick-sort.exe)
  */
 
 #include <iostream>

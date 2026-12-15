@@ -10,8 +10,6 @@
  * Saída    : informa se x foi encontrado ou não.
  * Exemplo  : Entrada: 7  ->  7 foi encontrado no vetor.
  *            Entrada: 8  ->  8 nao foi encontrado no vetor.
- * Compilar : g++ -std=c++11 -Wall -Wextra busca-binaria.cpp -o busca-binaria
- * Executar : ./busca-binaria   (Windows: busca-binaria.exe)
  */
 
 #include <iostream>
