@@ -1,3 +1,20 @@
+# Cadastro e consulta de estoque com menu
+# ---------------------------------------------------------------------------
+# Objetivo : gerenciar um estoque de produtos com código, nome, preço e
+#            quantidade: cadastrar, listar e buscar por parte do nome.
+# Entrada  : a opção do menu (1 = cadastrar, 2 = listar, 3 = buscar,
+#            0 = sair). No cadastro, são pedidos código único, nome,
+#            preço e quantidade não negativos. Na busca, é pedido o nome
+#            ou parte dele, sem diferenciar maiúsculas de minúsculas.
+# Saída    : a confirmação do cadastro, a listagem em ordem de código ou
+#            os produtos encontrados, até o usuário sair.
+# Exemplo  : Entrada:
+#            3
+#            caderno
+#            0
+#            Saída (resumo):
+#            P002  Caderno 96 folhas     R$  18.90  qtd:  40
+#            Programa Encerrado.
 estoque = {
     "P001": {
         "nome": "Caneta Azul",

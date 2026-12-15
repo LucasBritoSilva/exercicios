@@ -1,3 +1,25 @@
+# Cadastro e consulta de estoque com validação de entradas
+# ---------------------------------------------------------------------------
+# Objetivo : gerenciar um estoque de produtos com código, nome, preço e
+#            quantidade, repetindo a leitura quando uma entrada é inválida.
+# Entrada  : a opção do menu (1 = cadastrar, 2 = listar, 3 = buscar,
+#            0 = sair). No cadastro, são pedidos código único e não vazio,
+#            nome não vazio, preço finito e não negativo e quantidade
+#            inteira não negativa. O preço aceita ponto ou vírgula decimal.
+#            Na busca, é pedido um termo não vazio, sem diferenciar
+#            maiúsculas de minúsculas.
+# Saída    : mensagens de validação, confirmação do cadastro, listagem em
+#            ordem de código ou produtos encontrados, até o usuário sair.
+# Exemplo  : Entrada:
+#            x
+#            3
+#            caderno
+#            0
+#            Saída (resumo):
+#            Opção inválida, tente novamente.
+#            P002  Caderno 96 folhas     R$  18.90  qtd:  40
+#            Programa Encerrado.
+
 import math
 
 estoque = {
