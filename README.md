@@ -1,17 +1,29 @@
-# Exercícios
+# Exercícios de Programação
 
-Repositório criado para armazenar meus exercícios e práticas
-de programação.
+Repositório com minhas resoluções de exercícios e práticas de
+programação, criado para desenvolver o raciocínio lógico e
+aprofundar meus conhecimentos em diferentes linguagens e tecnologias.
+
+## Organização
+
+Os exercícios estão organizados em pastas por linguagem ou
+tecnologia e separados por assunto, facilitando a consulta
+e a revisão dos conteúdos.
 
 ## Objetivo
 
-Desenvolver minha lógica de programação e aprimorar meus
-conhecimentos
+Consolidar conhecimentos por meio da prática e registrar minha
+evolução ao longo dos estudos.
 
-## Progresso
+Novos exercícios e conteúdos são adicionados conforme avanço
+no aprendizado.
 
-Contínuo.
+## Autoria e uso de IA
+
+As soluções foram desenvolvidas por mim. O Claude foi utilizado
+exclusivamente para escrever comentários explicativos e cabeçalhos
+nos arquivos, sem participação na implementação da lógica dos códigos.
 
 ---
 
-Desenvolvido por Lucas Brito Silva
+Desenvolvido por Lucas Brito Silva.
