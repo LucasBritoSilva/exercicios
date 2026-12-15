@@ -1,16 +1,16 @@
-# Exercícios em C++
+# Exercícios
 
 Repositório criado para armazenar meus exercícios e práticas
-de programação em C++.
+de programação.
 
 ## Objetivo
 
 Desenvolver minha lógica de programação e aprimorar meus
-conhecimentos na linguagem C++.
+conhecimentos
 
 ## Progresso
 
-Linguagem usada no segundo semestre da faculdade.
+Contínuo.
 
 ---
 
