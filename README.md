@@ -10,23 +10,6 @@ Os exercícios estão organizados em pastas por linguagem ou
 tecnologia e separados por assunto, facilitando a consulta
 e a revisão dos conteúdos.
 
-## Execução
-
-Os programas em Python usam a versão 3.9 ou superior e rodam
-de forma independente, por exemplo:
-
-```
-python python/sequenciais/alo-mundo.py
-```
-
-No Windows, o exercício
-`python/datas/escritorios-em-fusos-diferentes.py` precisa da base
-de fusos horários:
-
-```
-pip install tzdata
-```
-
 ## Objetivo
 
 Consolidar conhecimentos por meio da prática e registrar minha
