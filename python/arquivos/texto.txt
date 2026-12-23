@@ -1,0 +1,3 @@
+Python é uma linguagem de programação.
+Arquivos permitem armazenar informações.
+JSON facilita a organização dos dados.
