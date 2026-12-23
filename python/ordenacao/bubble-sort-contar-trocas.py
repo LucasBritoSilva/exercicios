@@ -1,4 +1,17 @@
-"""Bubble Sort crescente com contagem de trocas."""
+# Bubble Sort com contagem de trocas
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar os inteiros em ordem crescente e contar cada troca entre
+#            vizinhos. O Bubble Sort termina assim que uma passagem não
+#            realiza trocas.
+# Entrada  : 1) a quantidade n de números (de 1 a 100);
+#            2) os n números inteiros, separados por espaço ou Enter.
+# Saída    : o vetor ordenado e o total de trocas realizadas.
+# Exemplo  : Entrada:
+#            5
+#            5 4 3 2 1
+#            Saída:
+#            Vetor ordenado: 1 2 3 4 5
+#            Trocas: 10
 
 def bubble_sort(v):
     n = len(v)

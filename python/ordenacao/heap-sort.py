@@ -1,4 +1,15 @@
-"""Heap Sort crescente com heap máximo e peneiramento iterativo."""
+# Heap Sort (ordenação por heap)
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar em ordem crescente com um heap máximo. A cada extração,
+#            trocar a raiz com o último elemento do heap, reduzir o heap e
+#            restaurar sua ordem por peneiramento iterativo.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : o vetor antes e depois da ordenação.
+# Exemplo  : Entrada:
+#            Vetor fixo: 5 2 8 1 4
+#            Saída:
+#            Antes:  5 2 8 1 4
+#            Depois: 1 2 4 5 8
 
 def peneirar(v, tam, i):
     while True:

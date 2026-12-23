@@ -1,4 +1,16 @@
-"""Quick Sort crescente com particionamento de Lomuto (pivô no final)."""
+# Quick Sort (ordenação rápida)
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar em ordem crescente pelo particionamento de Lomuto. Usar
+#            o último elemento como pivô, colocar os valores menores ou
+#            iguais à esquerda e os maiores à direita e ordenar os dois lados
+#            recursivamente.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : o vetor antes e depois da ordenação.
+# Exemplo  : Entrada:
+#            Vetor fixo: 5 2 8 1 4
+#            Saída:
+#            Antes:  5 2 8 1 4
+#            Depois: 1 2 4 5 8
 
 def particionar(v, inicio, fim):
     pivo = v[fim]

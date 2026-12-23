@@ -1,4 +1,15 @@
-"""Bubble Sort crescente com parada antecipada."""
+# Bubble Sort (ordenação por bolhas) com parada antecipada
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar os inteiros em ordem crescente. Cada passagem troca
+#            vizinhos fora de ordem e leva o maior valor restante ao fim do
+#            trecho. Uma passagem sem trocas encerra a ordenação.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : o vetor antes e depois da ordenação.
+# Exemplo  : Entrada:
+#            Vetor fixo: 5 2 8 1 4
+#            Saída:
+#            Antes:  5 2 8 1 4
+#            Depois: 1 2 4 5 8
 
 def bubble_sort(v):
     n = len(v)

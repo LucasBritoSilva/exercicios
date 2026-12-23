@@ -1,4 +1,17 @@
-"""Insertion Sort crescente com contagem de deslocamentos."""
+# Insertion Sort com contagem de deslocamentos
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar os inteiros em ordem crescente e contar quantas vezes
+#            um valor maior que a chave avança uma posição à direita.
+#            A inserção da chave não entra na contagem.
+# Entrada  : 1) a quantidade n de números (de 1 a 100);
+#            2) os n números inteiros, separados por espaço ou Enter.
+# Saída    : o vetor ordenado e o total de deslocamentos.
+# Exemplo  : Entrada:
+#            5
+#            5 4 3 2 1
+#            Saída:
+#            Vetor ordenado: 1 2 3 4 5
+#            Total de deslocamentos: 10
 
 def insertion_sort(v):
     deslocamentos = 0

@@ -1,4 +1,23 @@
-"""Ordena pelo algoritmo escolhido e executa busca binária."""
+# Ordenação e busca binária em um vetor
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar o vetor em ordem crescente pelo método escolhido e
+#            localizar um inteiro por busca binária. Se o vetor já estiver
+#            ordenado, passar diretamente à busca.
+# Entrada  : 1) o algoritmo: 1 = Bubble, 2 = Selection, 3 = Insertion;
+#            2) a quantidade n de números (de 1 a 100);
+#            3) os n números inteiros, separados por espaço ou Enter;
+#            4) o número que deseja procurar.
+# Saída    : o vetor lido, o vetor ordenado e a posição do número procurado
+#            (a contagem de posições começa em 0) ou aviso de que não existe.
+# Exemplo  : Entrada:
+#            1
+#            5
+#            5 3 1 8 2
+#            8
+#            Saída:
+#            Vetor lido: 5 3 1 8 2
+#            Vetor ordenado: 1 2 3 5 8
+#            Numero 8 encontrado na posicao 4 (a contagem comeca em 0).
 
 def esta_ordenado(v):
     for i in range(len(v) - 1):

@@ -1,4 +1,22 @@
-"""Verifica se um vetor está em ordem crescente."""
+# Verifica se um vetor está ordenado
+# ---------------------------------------------------------------------------
+# Objetivo : verificar se cada inteiro é maior ou igual ao anterior. Valores
+#            repetidos são permitidos. Um valor menor que o anterior indica
+#            que o vetor está fora de ordem.
+# Entrada  : 1) a quantidade n de números (de 1 a 100);
+#            2) os n números inteiros, separados por espaço ou Enter.
+# Saída    : "ORDENADO" ou "NAO ORDENADO".
+# Exemplo  : Entrada:
+#            3
+#            1 2 3
+#            Saída:
+#            Resultado: ORDENADO (ordem crescente)
+#
+#            Entrada:
+#            3
+#            1 3 2
+#            Saída:
+#            Resultado: NAO ORDENADO
 
 def verifica(v):
     for i in range(len(v) - 1):

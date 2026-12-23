@@ -1,4 +1,16 @@
-"""Bubble Sort com flag aplicado às vendas da lanchonete."""
+# Bubble Sort com flag — vendas da lanchonete
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar em ordem crescente as quantidades de lanches vendidos
+#            por seis atendentes. Uma variável indica se houve trocas na
+#            passagem e permite encerrar a ordenação quando nenhuma troca
+#            ocorre.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : o vetor de vendas antes e depois da ordenação.
+# Exemplo  : Entrada:
+#            Vetor fixo: 4 3 1 5 6 7
+#            Saída:
+#            Vendas originais: 4 3 1 5 6 7
+#            Vendas ordenadas: 1 3 4 5 6 7
 
 def bubble_sort(v):
     n = len(v)

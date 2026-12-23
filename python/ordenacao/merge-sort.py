@@ -1,4 +1,15 @@
-"""Merge Sort crescente com vetor auxiliar compartilhado."""
+# Merge Sort (ordenação por intercalação)
+# ---------------------------------------------------------------------------
+# Objetivo : ordenar em ordem crescente, dividindo o vetor ao meio e
+#            ordenando cada metade recursivamente. As intercalações
+#            reutilizam o mesmo vetor auxiliar.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : o vetor antes e depois da ordenação.
+# Exemplo  : Entrada:
+#            Vetor fixo: 5 2 8 1 4
+#            Saída:
+#            Antes:  5 2 8 1 4
+#            Depois: 1 2 4 5 8
 
 def merge(v, aux, inicio, meio, fim):
     i = inicio

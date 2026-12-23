@@ -1,4 +1,16 @@
-"""Merge Sort crescente com rastreamento das divisões e comparações."""
+# Merge Sort — rastreamento (teste de mesa) em ordem CRESCENTE
+# ---------------------------------------------------------------------------
+# Objetivo : acompanhar a divisão recursiva do vetor e a intercalação das
+#            metades em ordem crescente. Contar cada comparação entre um
+#            valor da metade esquerda e um da direita.
+# Entrada  : não há entrada pelo teclado. O vetor está definido no código.
+# Saída    : cada divisão, cada intercalação (com as comparações feitas), o
+#            vetor ordenado e o total de comparações.
+# Exemplo  : Entrada:
+#            Vetor fixo: 7 3 9 1 6 2
+#            Saída: (trecho final)
+#            Vetor ordenado: 1 2 3 6 7 9
+#            Total de comparacoes: 10
 
 def merge(v, inicio, meio, fim):
     esquerda = v[inicio:meio + 1]
