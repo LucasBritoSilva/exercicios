@@ -39,3 +39,7 @@ INSERT INTO produtos VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT * FROM produtos
+SELECT nome, preco FROM produtos
+SELECT nome, categoria, estoque FROM produtos
