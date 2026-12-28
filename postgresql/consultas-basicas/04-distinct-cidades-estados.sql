@@ -40,3 +40,9 @@ INSERT INTO clientes VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT DISTINCT estado FROM clientes;
+
+SELECT DISTINCT cidade FROM clientes;
+
+SELECT DISTINCT cidade, estado FROM clientes;
