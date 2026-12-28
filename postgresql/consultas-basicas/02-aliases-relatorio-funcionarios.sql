@@ -41,8 +41,4 @@ SELECT
     nm_func AS "Funcionário",
     ds_setor AS "Setor",
     dt_adm AS "Data de admissão"
-<<<<<<< HEAD
 FROM funcionarios;
-=======
-FROM funcionarios;
->>>>>>> 942bee9 (adicionando exercicios)
