@@ -43,4 +43,4 @@ INSERT INTO clientes VALUES
 -- Escreva sua solução abaixo.
 
 SELECT * FROM clientes
-WHERE (gasto_acumulado >= 1000 OR categoria = 'Premium') AND situacao = 'Ativo'
+WHERE (gasto_acumulado >= 1000 OR categoria = 'Premium') AND situacao = 'Ativo';

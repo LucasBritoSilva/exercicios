@@ -40,3 +40,11 @@ INSERT INTO clientes VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT * FROM clientes WHERE nome LIKE 'Ana%';
+
+SELECT * FROM clientes WHERE nome LIKE '%Silva';
+
+SELECT * FROM clientes WHERE email LIKE '%@loja.example%';
+
+SELECT * FROM clientes WHERE codigo LIKE 'CL_07';

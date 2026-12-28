@@ -38,6 +38,6 @@ INSERT INTO produtos VALUES
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
 
-SELECT * FROM produtos WHERE categoria = 'Papelaria'
+SELECT * FROM produtos WHERE categoria = 'Papelaria';
 
-SELECT * FROM produtos WHERE categoria != 'Informática'
+SELECT * FROM produtos WHERE categoria != 'Informática';
