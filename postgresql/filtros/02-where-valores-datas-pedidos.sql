@@ -41,3 +41,11 @@ INSERT INTO pedidos VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT * FROM pedidos WHERE valor > 500;
+
+SELECT * FROM pedidos WHERE valor <= 150;
+
+SELECT * FROM pedidos WHERE data_pedido > '2026-03-15';
+
+SELECT * FROM pedidos WHERE data_pedido = '2026-03-15';
