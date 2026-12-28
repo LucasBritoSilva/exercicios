@@ -41,3 +41,5 @@ INSERT INTO pedidos VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT * FROM pedidos WHERE valor BETWEEN 100 AND 500;
