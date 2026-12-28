@@ -1,0 +1,43 @@
+-- Constraints — Integridade de pedidos
+-- ---------------------------------------------------------------------------
+-- Objetivo : definir regras com PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE,
+--            CHECK e DEFAULT.
+--
+-- Contexto : uma loja precisa impedir pedidos sem cliente e cadastros
+--            duplicados.
+--
+-- Entrada  : clientes têm código, nome e e-mail. Pedidos têm código, código
+--            do cliente, valor, data e situação.
+--
+-- Tarefa   : 1) Crie as tabelas temporárias clientes e pedidos. Cada tabela
+--               deve ter um código único e obrigatório.
+--            2) Exija nome e e-mail para cada cliente. O e-mail deve ser
+--               único.
+--            3) Exija em cada pedido um cliente existente, um valor positivo
+--               e uma data. Ao omitir a situação, o pedido deve receber
+--               “Pendente”.
+--            4) Teste os casos válidos abaixo. Depois teste as violações uma
+--               por vez, preservando os demais campos válidos.
+--
+-- Saída    : os registros válidos devem ser aceitos. Confira a situação
+--            atribuída ao pedido. Cada violação deve ser rejeitada sem
+--            alterar os dados aceitos.
+--
+-- Exemplo  : Cliente válido — código 1, nome Lia, e-mail lia@loja.example.
+--            Pedido válido — código 101, cliente 1, R$ 75,00, data
+--            10/03/2026, situação omitida.
+--            Clientes inválidos — tente repetir o código ou o e-mail e deixar
+--            o nome ou o e-mail nulo, em testes separados.
+--            Pedidos inválidos — teste código repetido ou nulo, cliente 99 ou
+--            nulo, valor zero, negativo ou nulo e data nula. Use códigos
+--            novos quando não estiver testando a chave.
+-- ---------------------------------------------------------------------------
+
+
+-- PREPARAÇÃO DO AMBIENTE
+-- Abra uma sessão própria em um banco de treino.
+-- Crie você mesmo as tabelas. Execute cada teste isoladamente.
+
+
+-- RESOLUÇÃO
+-- Escreva sua solução abaixo.

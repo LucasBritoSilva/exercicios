@@ -42,4 +42,8 @@ INSERT INTO produtos VALUES
 
 SELECT * FROM produtos
 SELECT nome, preco FROM produtos
+<<<<<<< HEAD
 SELECT nome, categoria, estoque FROM produtos
+=======
+SELECT nome, categoria, estoque FROM produtos
+>>>>>>> 942bee9 (adicionando exercicios)
