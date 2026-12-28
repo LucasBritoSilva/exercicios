@@ -28,14 +28,14 @@ CREATE TEMP TABLE clientes (
 );
 
 INSERT INTO clientes VALUES
-    (1, 'Alice', 'Cuiabá', 'MT'),
-    (2, 'Bento', 'Bom Jesus', 'PI'),
-    (3, 'Caio', 'Cuiabá', 'MT'),
-    (4, 'Dalva', 'Bom Jesus', 'RS'),
-    (5, 'Elisa', 'Várzea Grande', 'MT'),
-    (6, 'Fábio', 'Bom Jesus', 'PI'),
-    (7, 'Gabi', 'Porto Alegre', 'RS'),
-    (8, 'Heitor', 'Teresina', 'PI');
+    (1, 'Annie', 'Cuiabá', 'MT'),
+    (2, 'Bertholdt', 'Bom Jesus', 'PI'),
+    (3, 'Connie', 'Cuiabá', 'MT'),
+    (4, 'Dina', 'Bom Jesus', 'RS'),
+    (5, 'Historia', 'Várzea Grande', 'MT'),
+    (6, 'Floch', 'Bom Jesus', 'PI'),
+    (7, 'Pieck', 'Porto Alegre', 'RS'),
+    (8, 'Hannes', 'Teresina', 'PI');
 
 
 -- RESOLUÇÃO

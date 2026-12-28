@@ -2,7 +2,9 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : somar valores com e sem filtro de situação.
 --
--- Contexto : o caixa precisa conciliar os lançamentos do dia.
+-- Contexto : a bilheteria da Neo Química Arena precisa fechar o caixa de um
+--            amistoso fictício entre Corinthians e Boca Juniors. Há vendas
+--            de ingressos que foram canceladas durante o dia.
 --
 -- Entrada  : tabela vendas com o valor de cada operação, inclusive as
 --            canceladas.

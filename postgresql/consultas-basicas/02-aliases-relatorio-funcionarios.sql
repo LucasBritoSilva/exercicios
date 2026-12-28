@@ -27,10 +27,10 @@ CREATE TEMP TABLE funcionarios (
 );
 
 INSERT INTO funcionarios VALUES
-    (301, 'Lia Paiva', 'Compras', '2023-04-10'),
-    (302, 'André Melo', 'Logística', '2024-09-02'),
-    (303, 'Raquel Dias', 'Compras', '2025-01-15'),
-    (304, 'João Paz', 'Financeiro', '2025-07-03');
+    (301, 'Petra Ral', 'Compras', '2023-04-10'),
+    (302, 'Moblit Berner', 'Logística', '2024-09-02'),
+    (303, 'Rico Brzenska', 'Compras', '2025-01-15'),
+    (304, 'Marco Bott', 'Financeiro', '2025-07-03');
 
 
 -- RESOLUÇÃO

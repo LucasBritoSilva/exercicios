@@ -3,8 +3,9 @@
 -- Objetivo : selecionar todas as colunas ou apenas parte delas com SELECT e
 --            FROM.
 --
--- Contexto : a loja precisa conferir o cadastro e preparar duas listas para a
---            equipe.
+-- Contexto : o depósito de Trost abastece a Tropa de Exploração. Antes da
+--            próxima expedição, a equipe quer conferir o cadastro, os preços
+--            e as quantidades disponíveis.
 --
 -- Entrada  : tabela produtos com código, nome, categoria, preço e estoque.
 --
@@ -30,16 +31,18 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    (101, 'Mouse sem fio', 'Informática', 79.90, 12),
-    (102, 'Caderno pautado', 'Papelaria', 18.50, 40),
-    (103, 'Suporte de monitor', 'Informática', 115.00, 0),
-    (104, 'Luminária de mesa', 'Iluminação', 92.00, 5),
-    (105, 'Caneta azul', 'Papelaria', 3.50, 86);
+    (101, 'Cilindro de gás', 'Equipamentos', 79.90, 12),
+    (102, 'Mapa de Trost', 'Cartografia', 18.50, 40),
+    (103, 'Estojo de lâminas', 'Equipamentos', 115.00, 0),
+    (104, 'Lanterna de patrulha', 'Iluminação', 92.00, 5),
+    (105, 'Lápis de carvão', 'Cartografia', 3.50, 86);
 
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
 
-SELECT * FROM produtos
-SELECT nome, preco FROM produtos
-SELECT nome, categoria, estoque FROM produtos
+SELECT * FROM produtos;
+
+SELECT nome, preco FROM produtos;
+
+SELECT nome, categoria, estoque FROM produtos;

@@ -2,8 +2,9 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : criar, chamar e excluir uma procedure que altera dados.
 --
--- Contexto : uma loja vai aplicar um aumento de preços em apenas uma
---            categoria.
+-- Contexto : uma loja de artigos de futebol recebeu uma nova tabela de
+--            preços do fornecedor de uniformes. As demais categorias
+--            continuam com os mesmos preços.
 --
 -- Entrada  : tabela produtos no esquema treino_58_02, com nome, categoria e
 --            preço atual.
@@ -12,12 +13,12 @@
 --               reajustar_precos_categoria. Receba o nome da categoria e o
 --               percentual de reajuste e atualize somente os preços dessa
 --               categoria.
---            2) Use CALL para aumentar em 10% os preços de Jardinagem.
+--            2) Use CALL para aumentar em 10% os preços de Uniformes.
 --            3) Confira os preços de todos os produtos e compare com os
 --               valores iniciais.
 --            4) Exclua somente a procedure criada, indicando sua assinatura.
 --
--- Saída    : todos os produtos de Jardinagem devem refletir o aumento uma
+-- Saída    : todos os produtos de Uniformes devem refletir o aumento uma
 --            única vez. Os demais preços devem ficar intactos. A tabela deve
 --            manter os reajustes depois da exclusão da procedure.
 -- ---------------------------------------------------------------------------
@@ -39,12 +40,12 @@ CREATE TABLE treino_58_02.produtos (
 );
 
 INSERT INTO treino_58_02.produtos VALUES
-    (1, 'Regador', 'Jardinagem', 40.00),
-    (2, 'Martelo', 'Ferramentas', 40.00),
-    (3, 'Pá de jardim', 'Jardinagem', 25.50),
-    (4, 'Balde', 'Limpeza', 18.00),
-    (5, 'Mangueira', 'Jardinagem', 120.00),
-    (6, 'Alicate', 'Ferramentas', 45.90);
+    (1, 'Calção', 'Uniformes', 40.00),
+    (2, 'Cones de treino', 'Treino', 40.00),
+    (3, 'Meião', 'Uniformes', 25.50),
+    (4, 'Garrafa de água', 'Hidratação', 18.00),
+    (5, 'Camisa de goleiro', 'Uniformes', 120.00),
+    (6, 'Escada de agilidade', 'Treino', 45.90);
 
 
 -- RESOLUÇÃO

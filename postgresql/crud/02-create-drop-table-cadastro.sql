@@ -2,7 +2,8 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : escolher tipos de dados adequados e gerenciar tabelas.
 --
--- Contexto : uma loja está testando a estrutura do cadastro de produtos.
+-- Contexto : a loja de um estádio está testando o cadastro de produtos
+--            antes de abrir uma seção de lembranças.
 --
 -- Entrada  : cada produto tem código inteiro, nome, descrição longa, preço
 --            com duas casas decimais, quantidade inteira em estoque, data de
@@ -20,8 +21,9 @@
 -- Saída    : na mesma sessão, apenas a tabela principal deve permanecer entre
 --            as duas criadas.
 --
--- Exemplo  : Luminária de mesa, código 42, descrição “Haste ajustável”, preço
---            de R$ 129,90, oito unidades, cadastro em 12/03/2026, ativa.
+-- Exemplo  : miniatura da Neo Química Arena, código 42, descrição “Réplica
+--            com iluminação interna”, preço de R$ 129,90, oito unidades,
+--            cadastro em 12/03/2026, ativa.
 -- ---------------------------------------------------------------------------
 
 

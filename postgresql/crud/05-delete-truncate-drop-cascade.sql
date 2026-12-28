@@ -3,8 +3,8 @@
 -- Objetivo : distinguir a remoção de linhas, o esvaziamento de uma tabela e a
 --            remoção de objetos dependentes.
 --
--- Contexto : a equipe vai limpar uma fila de importação e desativar um
---            catálogo de testes.
+-- Contexto : depois de testar a importação de artigos esportivos, a loja
+--            vai limpar a fila de arquivos e desativar o catálogo de testes.
 --
 -- Entrada  : no esquema treino_53_05, as tabelas fila e catalogo são
 --            descartáveis. A view vitrine depende de catalogo.
@@ -40,11 +40,11 @@ CREATE TABLE treino_53_05.fila (
 );
 
 INSERT INTO treino_53_05.fila VALUES
-    (1, 'lote-a.csv', 'Processado'),
-    (2, 'lote-b.csv', 'Pendente'),
-    (3, 'lote-c.csv', 'Erro'),
-    (4, 'lote-d.csv', 'Processado'),
-    (5, 'lote-e.csv', 'Pendente');
+    (1, 'camisas.csv', 'Processado'),
+    (2, 'chuteiras.csv', 'Pendente'),
+    (3, 'meias.csv', 'Erro'),
+    (4, 'bolas.csv', 'Processado'),
+    (5, 'luvas.csv', 'Pendente');
 
 CREATE TABLE treino_53_05.catalogo (
     codigo INTEGER PRIMARY KEY,
@@ -52,8 +52,8 @@ CREATE TABLE treino_53_05.catalogo (
 );
 
 INSERT INTO treino_53_05.catalogo VALUES
-    (10, 'Copo'),
-    (20, 'Caneca');
+    (10, 'Bola de campo'),
+    (20, 'Bola de futsal');
 
 CREATE VIEW treino_53_05.vitrine AS
 SELECT codigo, nome

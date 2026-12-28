@@ -1,5 +1,10 @@
 # Roteiro de estudos — PostgreSQL
 
+Os exercícios são independentes. Os cadastros inspirados em *Attack on Titan*,
+as partidas, as estatísticas e os valores são fictícios. No exercício de
+`INNER JOIN` e `LEFT JOIN`, os títulos de 2000 a 2015 seguem a
+[lista de campeões do Mundial de Clubes da FIFA](https://www.fifa.com/pt/tournaments/mens/fifa-club-world-cup/saudi-arabia-2023/articles/mundial-clubes-fifa-2023-sorteio).
+
 ## Módulo 48 — Consultas básicas
 
 ### Após a aula 1 — SELECT FROM
@@ -26,7 +31,7 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 1 — WHERE com textos
 
-- [ ] [WHERE — Categoria de produtos](filtros/01-where-categoria-produtos.sql)
+- [ ] [WHERE — Divisões militares](filtros/01-where-divisoes-militares.sql)
 
 ### Após a aula 2 — WHERE com números e datas
 
@@ -42,7 +47,7 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 5 — IN e NOT IN
 
-- [ ] [IN — Status de pedidos](filtros/05-in-status-pedidos.sql)
+- [ ] [IN — Status de missões](filtros/05-in-status-missoes.sql)
 
 ### Após a aula 6 — BETWEEN
 
@@ -64,11 +69,11 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 4 — GROUP BY
 
-- [ ] [GROUP BY — Desempenho de vendedores](agregacoes-e-agrupamentos/04-group-by-desempenho-vendedores.sql)
+- [ ] [GROUP BY — Desempenho de jogadores](agregacoes-e-agrupamentos/04-group-by-desempenho-jogadores.sql)
 
 ### Após a aula 5 — HAVING
 
-- [ ] [HAVING — Categorias de produtos](agregacoes-e-agrupamentos/05-having-categorias-produtos.sql)
+- [ ] [HAVING — Partidas por estádio](agregacoes-e-agrupamentos/05-having-partidas-estadios.sql)
 - [ ] [WHERE e HAVING — Desempenho de vendedores](agregacoes-e-agrupamentos/06-where-having-desempenho-vendedores.sql)
 
 ## Módulo 51 — JOINs
@@ -79,7 +84,7 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 2 — INNER JOIN, LEFT JOIN, RIGHT JOIN e FULL JOIN
 
-- [ ] [INNER JOIN e LEFT JOIN — Clientes e pedidos](joins/01-inner-left-join-clientes-pedidos.sql)
+- [ ] [INNER JOIN e LEFT JOIN — Clubes e réplicas do Mundial](joins/01-inner-left-join-clubes-replicas-mundial.sql)
 - [ ] [RIGHT JOIN e FULL JOIN — Conciliação de cadastros](joins/02-right-full-join-conciliacao-cadastros.sql)
 
 ### Após a aula 3 — Primeiro exemplo prático de JOIN
@@ -96,7 +101,7 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 6 — JOIN, GROUP BY e ORDER BY
 
-- [ ] [JOIN, GROUP BY e ORDER BY — Ranking de clientes](joins/05-join-ranking-clientes.sql)
+- [ ] [JOIN, GROUP BY e ORDER BY — Classificação de clubes](joins/05-join-classificacao-clubes.sql)
 
 ### Após a aula 7 — JOIN, WHERE, GROUP BY e HAVING
 
@@ -150,11 +155,11 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 2 — Subquery na cláusula WHERE
 
-- [ ] [Subquery WHERE — Clientes e pedidos](subqueries/01-subquery-where-clientes-pedidos.sql)
+- [ ] [Subquery WHERE — Soldados e missões](subqueries/01-subquery-where-soldados-missoes.sql)
 
 ### Após a aula 3 — Subquery na cláusula FROM
 
-- [ ] [Subquery FROM — Faturamento de vendedores](subqueries/02-subquery-from-faturamento-vendedores.sql)
+- [ ] [Subquery FROM — Gastos com transferências](subqueries/02-subquery-from-gastos-transferencias.sql)
 
 ### Após a aula 4 — Subquery na cláusula SELECT
 
@@ -186,7 +191,7 @@ Nenhum exercício exclusivo.
 
 ### Após a aula 3 — Retorno tabular e %TYPE
 
-- [ ] [Function com retorno tabular — Funcionários](funcoes/03-function-retorno-tabela-funcionarios.sql)
+- [ ] [Function com retorno tabular — Soldados por divisão](funcoes/03-function-retorno-tabela-soldados.sql)
 
 ## Módulo 58 — Transactions e Procedures
 

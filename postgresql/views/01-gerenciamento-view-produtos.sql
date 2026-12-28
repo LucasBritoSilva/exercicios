@@ -3,8 +3,9 @@
 -- Objetivo : praticar CREATE VIEW, CREATE OR REPLACE VIEW, ALTER VIEW e DROP
 --            VIEW.
 --
--- Contexto : a vitrine da loja deve passar a exibir apenas produtos ativos
---            disponíveis para venda.
+-- Contexto : a loja virtual do Corinthians quer evitar que o torcedor
+--            escolha uma camisa esgotada. A vitrine deve mostrar apenas
+--            produtos ativos com estoque disponível.
 --
 -- Entrada  : tabela temporária produtos com nome, categoria, preço, estoque e
 --            situação.
@@ -38,12 +39,12 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    ('Chaleira', 'Cozinha', 149.90, 5, 'Ativo'),
-    ('Frigideira', 'Cozinha', 115.00, 0, 'Ativo'),
-    ('Jarra', 'Cozinha', 39.90, 4, 'Inativo'),
-    ('Vaso', 'Decoração', 65.00, 2, 'Ativo'),
-    ('Moldura', 'Decoração', 24.00, 0, 'Inativo'),
-    ('Relógio', 'Decoração', 89.90, 0, 'Ativo');
+    ('Camisa titular do Corinthians', 'Camisas', 149.90, 5, 'Ativo'),
+    ('Camisa de goleiro', 'Camisas', 115.00, 0, 'Ativo'),
+    ('Camisa de treino', 'Camisas', 39.90, 4, 'Inativo'),
+    ('Boné alvinegro', 'Acessórios', 65.00, 2, 'Ativo'),
+    ('Chaveiro da Fiel', 'Acessórios', 24.00, 0, 'Inativo'),
+    ('Cachecol do Corinthians', 'Acessórios', 89.90, 0, 'Ativo');
 
 
 -- RESOLUÇÃO

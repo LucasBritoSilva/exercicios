@@ -3,8 +3,8 @@
 -- Objetivo : chamar uma função com argumentos diferentes e identificar sua
 --            assinatura para excluí-la.
 --
--- Contexto : a loja quer simular aumentos nos preços antes de atualizar o
---            catálogo.
+-- Contexto : a papelaria de Trost quer simular um aumento nos preços do
+--            material de cartografia antes de atualizar o catálogo.
 --
 -- Entrada  : o esquema treino_57_02 contém a tabela produtos e a função
 --            aplicar_acrescimo. Ela recebe o preço e o percentual de aumento.
@@ -38,10 +38,10 @@ CREATE TABLE treino_57_02.produtos (
 );
 
 INSERT INTO treino_57_02.produtos VALUES
-    (1, 'Agenda', 42.00),
-    (2, 'Bloco de notas', 10.50),
-    (3, 'Pasta', 18.90),
-    (4, 'Marcador', 7.00);
+    (1, 'Caderno de campo', 42.00),
+    (2, 'Frasco de tinta', 10.50),
+    (3, 'Pasta de mapas', 18.90),
+    (4, 'Lápis de carvão', 7.00);
 
 CREATE FUNCTION treino_57_02.aplicar_acrescimo(
     preco NUMERIC,

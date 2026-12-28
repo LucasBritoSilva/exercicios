@@ -2,8 +2,8 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : limitar a quantidade de registros de uma consulta.
 --
--- Contexto : a equipe de design precisa de uma amostra para testar um
---            catálogo.
+-- Contexto : a equipe de design de uma loja do Corinthians quer testar o
+--            catálogo com uma amostra de produtos. Os preços são fictícios.
 --
 -- Entrada  : tabela produtos com dez itens.
 --
@@ -27,19 +27,19 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    (1, 'Garrafa térmica', 'Cozinha', 65.90),
-    (2, 'Toalha de banho', 'Banho', 42.00),
-    (3, 'Cesto de roupa', 'Lavanderia', 39.50),
-    (4, 'Jogo de copos', 'Cozinha', 54.00),
-    (5, 'Cabide', 'Organização', 6.00),
-    (6, 'Saboneteira', 'Banho', 14.80),
-    (7, 'Escorredor', 'Cozinha', 32.00),
-    (8, 'Varal de chão', 'Lavanderia', 98.00),
-    (9, 'Caixa com tampa', 'Organização', 28.50),
-    (10, 'Jarra de vidro', 'Cozinha', 39.50);
+    (1, 'Boné do Corinthians', 'Vestuário', 65.90),
+    (2, 'Bandeira alvinegra', 'Arquibancada', 42.00),
+    (3, 'Copo térmico', 'Cozinha', 39.50),
+    (4, 'Camisa infantil', 'Vestuário', 54.00),
+    (5, 'Cartela de adesivos', 'Colecionáveis', 6.00),
+    (6, 'Faixa da Fiel', 'Arquibancada', 14.80),
+    (7, 'Par de meias', 'Vestuário', 32.00),
+    (8, 'Jogo de canecas', 'Cozinha', 98.00),
+    (9, 'Miniatura da Neo Química Arena', 'Colecionáveis', 28.50),
+    (10, 'Cachecol listrado', 'Vestuário', 39.50);
 
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
 
-SELECT * FROM produtos LIMIT 3
+SELECT nome, categoria, preco FROM produtos LIMIT 3;

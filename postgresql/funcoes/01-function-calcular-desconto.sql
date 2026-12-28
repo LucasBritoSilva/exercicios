@@ -3,8 +3,8 @@
 -- Objetivo : definir parâmetros, processar valores e retornar um resultado
 --            numérico.
 --
--- Contexto : o caixa precisa de uma função para calcular o preço final de um
---            produto em promoção.
+-- Contexto : uma livraria oferece descontos que variam conforme a campanha.
+--            O caixa precisa calcular o preço final de cada livro.
 --
 -- Entrada  : preço original e percentual de desconto, ambos numéricos.
 --            Considere apenas entradas válidas. Um percentual de 10

@@ -3,8 +3,8 @@
 -- Objetivo : combinar subqueries e agregações para comparar totais por
 --            pedido.
 --
--- Contexto : uma loja quer destacar as compras que superaram o ticket médio
---            do dia.
+-- Contexto : uma distribuidora de livros quer destacar os pedidos das
+--            livrarias que superaram o ticket médio do dia.
 --
 -- Entrada  : tabela itens_pedido com uma linha por item, quantidade e preço
 --            de uma unidade. Os pedidos têm números diferentes de itens.

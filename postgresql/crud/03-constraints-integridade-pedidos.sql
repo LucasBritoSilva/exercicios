@@ -23,7 +23,7 @@
 --            atribuída ao pedido. Cada violação deve ser rejeitada sem
 --            alterar os dados aceitos.
 --
--- Exemplo  : Cliente válido — código 1, nome Lia, e-mail lia@loja.example.
+-- Exemplo  : Cliente válido — código 1, nome Ymir, e-mail ymir@loja.example.
 --            Pedido válido — código 101, cliente 1, R$ 75,00, data
 --            10/03/2026, situação omitida.
 --            Clientes inválidos — tente repetir o código ou o e-mail e deixar

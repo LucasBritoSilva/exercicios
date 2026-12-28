@@ -27,11 +27,11 @@ CREATE TEMP TABLE alunos (
 );
 
 INSERT INTO alunos VALUES
-    (1, 'Laura Assis'),
-    (2, 'Gustavo Sá'),
-    (3, 'Vânia Dias'),
-    (4, 'Daniel Paes'),
-    (5, 'Kelly Luz');
+    (1, 'Mikasa Ackerman'),
+    (2, 'Armin Arlert'),
+    (3, 'Annie Leonhart'),
+    (4, 'Jean Kirstein'),
+    (5, 'Historia Reiss');
 
 CREATE TEMP TABLE cursos (
     codigo INTEGER PRIMARY KEY,

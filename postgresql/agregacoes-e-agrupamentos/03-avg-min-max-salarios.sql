@@ -28,13 +28,13 @@ CREATE TEMP TABLE funcionarios (
 );
 
 INSERT INTO funcionarios VALUES
-    (1, 'Irene', 'Logística', 3200.00),
-    (2, 'Olga', 'Compras', 4700.00),
-    (3, 'Beto', 'Logística', 3850.00),
-    (4, 'Soraia', 'Diretoria', 9200.00),
-    (5, 'André', 'Compras', 2800.00),
-    (6, 'Mel', 'Logística', 5100.00),
-    (7, 'Silas', 'Logística', 3850.00);
+    (1, 'Petra', 'Logística', 3200.00),
+    (2, 'Rico', 'Compras', 4700.00),
+    (3, 'Marco', 'Logística', 3850.00),
+    (4, 'Kiyomi', 'Diretoria', 9200.00),
+    (5, 'Moblit', 'Compras', 2800.00),
+    (6, 'Mina', 'Logística', 5100.00),
+    (7, 'Oluo', 'Logística', 3850.00);
 
 
 -- RESOLUÇÃO

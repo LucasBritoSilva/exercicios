@@ -29,18 +29,19 @@ CREATE TEMP TABLE clientes (
 );
 
 INSERT INTO clientes VALUES
-    (1, 'Aline', 'Comum', 1000.00, 'Ativo'),
-    (2, 'Caio', 'Premium', 250.00, 'Ativo'),
-    (3, 'Bianca', 'Comum', 1250.00, 'Inativo'),
-    (4, 'Danilo', 'Premium', 490.00, 'Inativo'),
-    (5, 'Érica', 'Comum', 999.99, 'Ativo'),
-    (6, 'Félix', 'Premium', 1850.00, 'Ativo'),
-    (7, 'Graça', 'Comum', 20.00, 'Inativo'),
-    (8, 'Hugo', 'Premium', 2000.00, 'Inativo');
+    (1, 'Mikasa', 'Comum', 1000.00, 'Ativo'),
+    (2, 'Eren', 'Premium', 250.00, 'Ativo'),
+    (3, 'Petra', 'Comum', 1250.00, 'Inativo'),
+    (4, 'Marco', 'Premium', 490.00, 'Inativo'),
+    (5, 'Frieda', 'Comum', 999.99, 'Ativo'),
+    (6, 'Armin', 'Premium', 1850.00, 'Ativo'),
+    (7, 'Hitch', 'Comum', 20.00, 'Inativo'),
+    (8, 'Grisha', 'Premium', 2000.00, 'Inativo');
 
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
 
-SELECT * FROM clientes
-WHERE (gasto_acumulado >= 1000 OR categoria = 'Premium') AND situacao = 'Ativo';
+SELECT codigo, nome FROM clientes
+WHERE (gasto_acumulado >= 1000 OR categoria = 'Premium')
+  AND situacao = 'Ativo';

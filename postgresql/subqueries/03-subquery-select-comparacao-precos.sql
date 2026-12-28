@@ -3,8 +3,9 @@
 -- Objetivo : apresentar uma medida geral junto dos valores individuais com
 --            uma subquery no SELECT.
 --
--- Contexto : a equipe de compras quer comparar cada preço com a média do
---            catálogo.
+-- Contexto : a comissão técnica de uma escolinha de futebol quer comparar
+--            o preço de cada material de treino com a média do catálogo
+--            do fornecedor.
 --
 -- Entrada  : tabela produtos com preços variados.
 --
@@ -28,12 +29,12 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    (1, 'Cabo HDMI', 35.00),
-    (2, 'Adaptador', 35.00),
-    (3, 'Mouse', 80.00),
-    (4, 'Teclado', 150.00),
-    (5, 'Fone', 120.00),
-    (6, 'Microfone', 180.00);
+    (1, 'Apito', 35.00),
+    (2, 'Braçadeira de capitão', 35.00),
+    (3, 'Par de caneleiras', 80.00),
+    (4, 'Bola de campo', 150.00),
+    (5, 'Colete de treino', 120.00),
+    (6, 'Par de luvas de goleiro', 180.00);
 
 
 -- RESOLUÇÃO

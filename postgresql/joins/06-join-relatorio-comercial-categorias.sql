@@ -2,8 +2,8 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : combinar quatro tabelas, filtros, agrupamento e ordenação.
 --
--- Contexto : a gerência avalia quais categorias atingiram as duas metas
---            comerciais de março de 2026.
+-- Contexto : uma loja que equipa escritórios avalia quais categorias
+--            atingiram as duas metas comerciais de março de 2026.
 --
 -- Entrada  : tabelas categorias, produtos, pedidos e itens_pedido. Cada item
 --            informa a quantidade vendida e o preço de uma unidade.

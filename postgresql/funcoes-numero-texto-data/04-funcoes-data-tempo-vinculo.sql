@@ -17,8 +17,8 @@
 -- Saída    : considere se o aniversário e a data de admissão já passaram no
 --            ano em curso. Use a data atual nas duas consultas.
 --
--- Exemplo  : em 15/03/2026, Lívia tinha 30 anos e completava cinco anos de
---            empresa. Na mesma data, Jonas tinha quatro anos completos de
+-- Exemplo  : em 15/03/2026, Petra tinha 30 anos e completava cinco anos de
+--            empresa. Na mesma data, Marco tinha quatro anos completos de
 --            vínculo. A referência serve apenas para conferir a contagem.
 -- ---------------------------------------------------------------------------
 
@@ -35,11 +35,11 @@ CREATE TEMP TABLE funcionarios (
 );
 
 INSERT INTO funcionarios VALUES
-    (1, 'Lívia', '1995-09-18', '2021-03-15'),
-    (2, 'Jonas', '1988-02-12', '2021-03-16'),
-    (3, 'Dora', '1991-03-15', '2016-11-23'),
-    (4, 'Murilo', '2001-11-28', '2025-01-02'),
-    (5, 'Célia', '1998-08-04', '2023-07-01');
+    (1, 'Petra', '1995-09-18', '2021-03-15'),
+    (2, 'Marco', '1988-02-12', '2021-03-16'),
+    (3, 'Rico', '1991-03-15', '2016-11-23'),
+    (4, 'Connie', '2001-11-28', '2025-01-02'),
+    (5, 'Sasha', '1998-08-04', '2023-07-01');
 
 
 -- RESOLUÇÃO

@@ -2,8 +2,9 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : criar, verificar e excluir um banco descartável.
 --
--- Contexto : você precisa testar o ciclo de vida de um banco em uma
---            instalação local de treinamento.
+-- Contexto : a equipe de TI de uma escola precisa testar a criação e a
+--            exclusão de um banco em uma instalação local de treinamento
+--            antes de preparar o laboratório para a próxima turma.
 --
 -- Entrada  : uma conexão com permissão de criação de bancos e um nome livre,
 --            por exemplo treino_crud_53_01.

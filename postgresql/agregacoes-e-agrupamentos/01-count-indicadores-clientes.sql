@@ -30,14 +30,14 @@ CREATE TEMP TABLE clientes (
 );
 
 INSERT INTO clientes VALUES
-    (1, 'Joana', 'Ativo', '0000-0101', 'Cuiabá'),
-    (2, 'Mauro', 'Inativo', NULL, 'Sinop'),
-    (3, 'Lila', 'Ativo', '0000-0103', 'Cuiabá'),
-    (4, 'Enzo', 'Ativo', NULL, 'Várzea Grande'),
-    (5, 'Nara', 'Inativo', '0000-0105', 'Rondonópolis'),
-    (6, 'Tiago', 'Ativo', '0000-0101', 'Sinop'),
-    (7, 'Diana', 'Inativo', '0000-0107', 'Cuiabá'),
-    (8, 'Ari', 'Ativo', '0000-0108', 'Sinop');
+    (1, 'Historia', 'Ativo', '0000-0101', 'Cuiabá'),
+    (2, 'Reiner', 'Inativo', NULL, 'Sinop'),
+    (3, 'Sasha', 'Ativo', '0000-0103', 'Cuiabá'),
+    (4, 'Connie', 'Ativo', NULL, 'Várzea Grande'),
+    (5, 'Annie', 'Inativo', '0000-0105', 'Rondonópolis'),
+    (6, 'Jean', 'Ativo', '0000-0101', 'Sinop'),
+    (7, 'Ymir', 'Inativo', '0000-0107', 'Cuiabá'),
+    (8, 'Armin', 'Ativo', '0000-0108', 'Sinop');
 
 
 -- RESOLUÇÃO

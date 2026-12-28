@@ -3,13 +3,14 @@
 -- Objetivo : praticar INSERT, UPDATE e DELETE em registros identificados pelo
 --            código.
 --
--- Contexto : uma loja recebeu novos itens e revisou os preços e o estoque.
+-- Contexto : uma loja de Trost recebeu material de orientação para o treino
+--            dos cadetes e precisa atualizar os preços e o estoque.
 --
 -- Entrada  : tabela temporária produtos com código, nome, preço, estoque e
 --            situação.
 --
--- Tarefa   : 1) Cadastre dois produtos ativos. O código 105 é uma Régua de
---               R$ 6,50, com 30 unidades. O código 106 é uma Tesoura de
+-- Tarefa   : 1) Cadastre dois produtos ativos. O código 105 é uma bússola de
+--               R$ 6,50, com 30 unidades. O código 106 é uma lanterna de
 --               R$ 14,90, com 12 unidades.
 --            2) Altere o preço do produto 101 para R$ 19,90.
 --            3) Ajuste o estoque do produto 102 para 45 unidades.
@@ -36,10 +37,10 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    (101, 'Caderno', 17.50, 20, 'Ativo'),
-    (102, 'Caneta', 3.90, 18, 'Ativo'),
-    (103, 'Estojo', 24.90, 8, 'Ativo'),
-    (104, 'Apontador', 4.50, 0, 'Inativo');
+    (101, 'Mapa das muralhas', 17.50, 20, 'Ativo'),
+    (102, 'Lápis de carvão', 3.90, 18, 'Ativo'),
+    (103, 'Estojo de mapas', 24.90, 8, 'Ativo'),
+    (104, 'Apito', 4.50, 0, 'Inativo');
 
 
 -- RESOLUÇÃO

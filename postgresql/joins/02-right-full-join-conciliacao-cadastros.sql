@@ -3,18 +3,19 @@
 -- Objetivo : comparar cadastros que têm registros exclusivos em ambos os
 --            lados.
 --
--- Contexto : o estoque e a loja virtual mantêm catálogos independentes. O
---            mesmo produto pode ter descrições diferentes.
+-- Contexto : os depósitos de Trost e Shiganshina mantêm cadastros separados.
+--            O mesmo equipamento pode ter descrições diferentes.
 --
--- Entrada  : tabelas estoque e loja_virtual. O código identifica o produto
---            nos dois sistemas.
+-- Entrada  : tabelas deposito_trost e deposito_shiganshina. O código
+--            identifica o equipamento nos dois depósitos.
 --
--- Tarefa   : 1) Mantenha estoque à esquerda e loja_virtual à direita. Use
---               RIGHT JOIN para conferir todos os produtos da loja virtual.
---            2) Use FULL JOIN para incluir também os produtos encontrados
---               apenas no estoque.
+-- Tarefa   : 1) Mantenha deposito_trost à esquerda e deposito_shiganshina
+--               à direita. Use RIGHT JOIN para conferir todos os itens de
+--               Shiganshina.
+--            2) Use FULL JOIN para incluir também os itens encontrados
+--               apenas em Trost.
 --
--- Saída    : código e descrição de cada sistema lado a lado, com cabeçalhos
+-- Saída    : código e descrição de cada depósito lado a lado, com cabeçalhos
 --            distintos. Os campos sem correspondência devem ficar nulos.
 -- ---------------------------------------------------------------------------
 
@@ -23,29 +24,29 @@
 -- Abra uma sessão própria em um banco de treino.
 -- Execute a preparação e a resolução na mesma sessão.
 
-CREATE TEMP TABLE estoque (
+CREATE TEMP TABLE deposito_trost (
     codigo TEXT PRIMARY KEY,
     descricao TEXT
 );
 
-INSERT INTO estoque VALUES
-    ('A10', 'Cabo de rede 2 m'),
-    ('A20', 'Adaptador USB'),
-    ('B10', 'Suporte de mesa'),
-    ('C30', 'Fone com microfone'),
-    ('D40', 'Filtro de linha');
+INSERT INTO deposito_trost VALUES
+    ('A10', 'Cabo de aço de 20 m'),
+    ('A20', 'Cartucho de sinalização'),
+    ('B10', 'Cantil de alumínio'),
+    ('C30', 'Cilindro de gás'),
+    ('D40', 'Estojo de lâminas');
 
-CREATE TEMP TABLE loja_virtual (
+CREATE TEMP TABLE deposito_shiganshina (
     codigo TEXT PRIMARY KEY,
     descricao TEXT
 );
 
-INSERT INTO loja_virtual VALUES
-    ('A10', 'Cabo Ethernet 2 m'),
-    ('B10', 'Suporte de mesa'),
-    ('B15', 'Suporte de parede'),
-    ('C30', 'Headset'),
-    ('E50', 'Adaptador USB');
+INSERT INTO deposito_shiganshina VALUES
+    ('A10', 'Cabo de manobra 20 m'),
+    ('B10', 'Cantil de alumínio'),
+    ('B15', 'Cantil de couro'),
+    ('C30', 'Reservatório de gás'),
+    ('E50', 'Cartucho de sinalização');
 
 
 -- RESOLUÇÃO

@@ -3,10 +3,11 @@
 -- Objetivo : declarar variáveis, atribuir valores e apresentar um cálculo em
 --            PL/pgSQL.
 --
--- Contexto : um atendente precisa conferir o total de uma compra antes de
---            registrá-la.
+-- Contexto : a equipe de suprimentos de Trost quer conferir o custo dos
+--            sinalizadores antes de registrar a compra.
 --
--- Entrada  : quatro unidades do produto “Caderno de desenho” a R$ 37,50 cada.
+-- Entrada  : quatro unidades do produto “Sinalizador de emergência” a
+--            R$ 37,50 cada.
 --
 -- Tarefa   : 1) Escreva um bloco anônimo com variáveis para nome do produto,
 --               preço unitário, quantidade e valor total.

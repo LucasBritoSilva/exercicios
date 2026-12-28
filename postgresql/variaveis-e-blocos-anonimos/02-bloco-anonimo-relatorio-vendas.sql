@@ -2,7 +2,8 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : armazenar resultados de uma consulta em variáveis de PL/pgSQL.
 --
--- Contexto : o caixa precisa de um resumo das vendas concluídas no dia.
+-- Contexto : depois de um clássico entre Corinthians e Palmeiras, o caixa
+--            da loja do estádio precisa fechar as vendas do dia.
 --
 -- Entrada  : tabela vendas com o valor e o status de cada venda.
 --

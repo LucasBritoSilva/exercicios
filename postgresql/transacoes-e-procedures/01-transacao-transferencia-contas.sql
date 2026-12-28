@@ -3,7 +3,9 @@
 -- Objetivo : usar BEGIN, COMMIT e ROLLBACK para tratar dois lançamentos como
 --            uma operação.
 --
--- Contexto : uma equipe testa transferências entre duas contas fictícias.
+-- Contexto : a tesouraria de uma escola testa transferências entre duas
+--            contas fictícias. A conta A é a do caixa geral e a B é a da
+--            biblioteca.
 --
 -- Entrada  : tabela contas. A conta A começa com R$ 1.000,00 e a conta B com
 --            R$ 500,00.

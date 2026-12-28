@@ -2,17 +2,17 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : percorrer os relacionamentos entre quatro tabelas.
 --
--- Contexto : a expedição precisa de uma lista de separação e quer conferir um
---            pedido específico.
+-- Contexto : o fornecedor das três divisões militares está separando os
+--            suprimentos e precisa conferir o pedido 502.
 --
--- Entrada  : tabelas clientes, pedidos, produtos e itens_pedido. O preço
+-- Entrada  : tabelas divisoes, pedidos, produtos e itens_pedido. O preço
 --            unitário registrado no item é o praticado na venda.
 --
--- Tarefa   : 1) Liste o código do pedido, o nome do cliente, o nome do
+-- Tarefa   : 1) Liste o código do pedido, o nome da divisão, o nome do
 --               produto, a quantidade adquirida e o preço unitário.
 --            2) Repita o detalhamento apenas para o pedido 502.
 --
--- Saída    : uma linha por item de pedido, mesmo que o cliente tenha feito
+-- Saída    : uma linha por item de pedido, mesmo que a divisão tenha feito
 --            várias compras ou que o produto apareça em outros pedidos.
 -- ---------------------------------------------------------------------------
 
@@ -21,19 +21,19 @@
 -- Abra uma sessão própria em um banco de treino.
 -- Execute a preparação e a resolução na mesma sessão.
 
-CREATE TEMP TABLE clientes (
+CREATE TEMP TABLE divisoes (
     codigo INTEGER PRIMARY KEY,
     nome TEXT
 );
 
-INSERT INTO clientes VALUES
-    (1, 'Flora'),
-    (2, 'Samuel'),
-    (3, 'Renata');
+INSERT INTO divisoes VALUES
+    (1, 'Tropa de Exploração'),
+    (2, 'Polícia Militar'),
+    (3, 'Guarnição');
 
 CREATE TEMP TABLE pedidos (
     codigo INTEGER PRIMARY KEY,
-    cliente_id INTEGER REFERENCES clientes(codigo)
+    divisao_id INTEGER REFERENCES divisoes(codigo)
 );
 
 INSERT INTO pedidos VALUES
@@ -48,11 +48,11 @@ CREATE TEMP TABLE produtos (
 );
 
 INSERT INTO produtos VALUES
-    (21, 'Pincel fino'),
-    (22, 'Tela pequena'),
-    (23, 'Tinta azul'),
-    (24, 'Espátula'),
-    (25, 'Paleta');
+    (21, 'Atadura'),
+    (22, 'Cantil de alumínio'),
+    (23, 'Ração de campanha'),
+    (24, 'Mapa de Trost'),
+    (25, 'Pederneira');
 
 CREATE TEMP TABLE itens_pedido (
     pedido_id INTEGER REFERENCES pedidos(codigo),

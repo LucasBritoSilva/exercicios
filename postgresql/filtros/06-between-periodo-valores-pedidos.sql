@@ -2,7 +2,8 @@
 -- ---------------------------------------------------------------------------
 -- Objetivo : combinar dois intervalos inclusivos com BETWEEN.
 --
--- Contexto : uma loja vai auditar uma faixa de pedidos do mês de março.
+-- Contexto : uma livraria vai auditar os pedidos de março que ficaram dentro
+--            de uma faixa de valores.
 --
 -- Entrada  : tabela pedidos com código, cliente, valor e data.
 --
@@ -26,20 +27,22 @@ CREATE TEMP TABLE pedidos (
 );
 
 INSERT INTO pedidos VALUES
-    (301, 'Dora', 100.00, '2026-03-01'),
-    (302, 'Éder', 500.00, '2026-03-31'),
-    (303, 'Flávia', 235.90, '2026-03-14'),
-    (304, 'Gil', 280.00, '2026-02-28'),
-    (305, 'Iara', 310.00, '2026-04-01'),
-    (306, 'José', 99.99, '2026-03-20'),
-    (307, 'Karla', 500.01, '2026-03-05'),
-    (308, 'Lara', 500.00, '2026-03-12'),
-    (309, 'Nando', 100.00, '2026-03-18'),
-    (310, 'Olga', 365.00, '2026-03-31'),
-    (311, 'Rui', 289.00, '2026-03-01');
+    (301, 'Pieck', 100.00, '2026-03-01'),
+    (302, 'Porco Galliard', 500.00, '2026-03-31'),
+    (303, 'Yelena', 235.90, '2026-03-14'),
+    (304, 'Falco', 280.00, '2026-02-28'),
+    (305, 'Sasha', 310.00, '2026-04-01'),
+    (306, 'Jean', 99.99, '2026-03-20'),
+    (307, 'Mikasa', 500.01, '2026-03-05'),
+    (308, 'Historia', 500.00, '2026-03-12'),
+    (309, 'Reiner', 100.00, '2026-03-18'),
+    (310, 'Annie', 365.00, '2026-03-31'),
+    (311, 'Connie', 289.00, '2026-03-01');
 
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
 
-SELECT * FROM pedidos WHERE valor BETWEEN 100 AND 500;
+SELECT * FROM pedidos
+WHERE valor BETWEEN 100 AND 500
+  AND data_pedido BETWEEN '2026-03-01' AND '2026-03-31';

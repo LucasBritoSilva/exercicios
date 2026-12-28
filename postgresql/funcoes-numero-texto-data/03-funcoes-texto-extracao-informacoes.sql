@@ -32,7 +32,7 @@ CREATE TEMP TABLE lotes (
 INSERT INTO lotes VALUES
     ('TEC-2026-001', 'ti@oficina.example'),
     ('MOV-2025-018', 'compras.moveis@loja.example'),
-    ('PAP-2024-107', 'ana7@papel.example'),
+    ('PAP-2024-107', 'ian7@papel.example'),
     ('ILU-2026-042', 'contato@sul.example'),
     ('TEC-2025-222', 'x@lote.example');
 

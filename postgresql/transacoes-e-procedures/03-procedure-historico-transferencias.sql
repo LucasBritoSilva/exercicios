@@ -3,8 +3,9 @@
 -- Objetivo : integrar alterações de saldo e registro de movimentações sob
 --            controle de transações.
 --
--- Contexto : um simulador precisa manter o histórico de transferências
---            consistente com os saldos de contas fictícias.
+-- Contexto : um simulador de futebol registra transferências entre as contas
+--            dos clubes. Os saldos e as movimentações são fictícios e devem
+--            permanecer consistentes.
 --
 -- Entrada  : tabelas contas e movimentacoes no esquema treino_58_03. O
 --            histórico começa vazio. Considere contas existentes e distintas,
@@ -26,6 +27,8 @@
 --            saldos finais devem coincidir com os observados após a primeira
 --            confirmação. Nenhum efeito da segunda transferência deve
 --            persistir.
+--
+-- O Palmeiras já comemorava o crédito quando o VAR chamou o ROLLBACK.
 -- ---------------------------------------------------------------------------
 
 
@@ -45,9 +48,9 @@ CREATE TABLE treino_58_03.contas (
 );
 
 INSERT INTO treino_58_03.contas VALUES
-    (11, 'Adriana', 1200.00),
-    (22, 'Rômulo', 480.00),
-    (33, 'Sofia', 320.00);
+    (11, 'Santos', 1200.00),
+    (22, 'Corinthians', 480.00),
+    (33, 'Palmeiras', 320.00);
 
 CREATE TABLE treino_58_03.movimentacoes (
     origem_id INTEGER NOT NULL REFERENCES treino_58_03.contas(codigo),

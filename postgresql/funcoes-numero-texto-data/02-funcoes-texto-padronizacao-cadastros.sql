@@ -5,8 +5,9 @@
 -- Contexto : o atendimento precisa visualizar os contatos em um padrão
 --            uniforme.
 --
--- Entrada  : tabela contatos com nomes e e-mails escritos em diferentes
---            combinações de maiúsculas e minúsculas.
+-- Entrada  : tabela contatos com nomes e e-mails em diferentes combinações
+--            de maiúsculas e minúsculas. Um nome inclui um apelido entre
+--            parênteses. Considere o campo inteiro.
 --
 -- Tarefa   : mostre o nome em maiúsculas, o e-mail em minúsculas, o nome com
 --            a inicial de cada palavra em maiúscula e a quantidade de
@@ -28,11 +29,11 @@ CREATE TEMP TABLE contatos (
 );
 
 INSERT INTO contatos VALUES
-    (1, 'mArIa siLVa', 'MARIA@Loja.Example'),
-    (2, 'BRUNO lima', 'Bruno.LIMA@REDE.example'),
-    (3, 'ana CLARA reis', 'Ana.Reis@Loja.EXAMPLE'),
-    (4, 'Vitor PAZ', 'vITOR@REDE.EXAMPLE'),
-    (5, 'João leite', 'joao.Leite@Loja.example');
+    (1, 'mIkAsA acKerMan', 'MIKASA@Loja.Example'),
+    (2, 'LEVI ackerman', 'Levi.ACKERMAN@REDE.example'),
+    (3, 'historia REISS (krista)', 'Historia.Reiss@Loja.EXAMPLE'),
+    (4, 'Armin ARLERT', 'aRMIN@REDE.EXAMPLE'),
+    (5, 'Hange zoë', 'hange.Zoe@Loja.example');
 
 
 -- RESOLUÇÃO
