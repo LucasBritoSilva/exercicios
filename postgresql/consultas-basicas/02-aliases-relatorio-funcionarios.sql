@@ -35,3 +35,10 @@ INSERT INTO funcionarios VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    nr_mat AS "Matrícula",
+    nm_func AS "Funcionário",
+    ds_setor AS "Setor",
+    dt_adm AS "Data de admissão"
+FROM funcionarios;
