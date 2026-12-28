@@ -39,3 +39,7 @@ INSERT INTO pedidos VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT * FROM pedidos WHERE status IN ('Pendente','Pago','Enviado');
+
+SELECT * FROM pedidos WHERE status NOT IN ('Pendente','Entregue','Cancelado');
