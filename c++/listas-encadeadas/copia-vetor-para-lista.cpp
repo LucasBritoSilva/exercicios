@@ -1,23 +1,26 @@
 /*
- * Acrescenta os valores de um vetor ao final de uma lista.
- * Entrada: tamanho e valores do vetor.
- * Saída: lista resultante.
+ * Cópia de vetor para lista — roteiro de leitura em Ohara
+ * Robin quer acrescentar as páginas de um vetor ao fim de uma lista
+ * encadeada. A lista de teste começa vazia.
+ * Entrada: tamanho do vetor e números das páginas na ordem de leitura.
+ * Saída: números das páginas na lista resultante.
+ * Exemplo: 4  18 5 7 5 -> 18 5 7 5
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int pagina;
     No* proximo;
 };
 
-No* copiaVetor(No* inicio, int vetor[], int n) {
+No* copiarParaLista(No* inicio, int paginas[], int n) {
     No* fim = inicio;
     while (fim != nullptr && fim->proximo != nullptr)
         fim = fim->proximo;
 
     for (int i = 0; i < n; i++) {
-        No* novo = new No{vetor[i], nullptr};
+        No* novo = new No{paginas[i], nullptr};
         if (inicio == nullptr) inicio = novo;
         else fim->proximo = novo;
         fim = novo;
@@ -27,16 +30,16 @@ No* copiaVetor(No* inicio, int vetor[], int n) {
 
 int main() {
     int n;
-    cout << "Quantidade de valores: ";
+    cout << "Quantidade de paginas no roteiro de Robin: ";
     cin >> n;
 
-    int* vetor = new int[n];
-    cout << "Digite os valores: ";
-    for (int i = 0; i < n; i++) cin >> vetor[i];
+    int* paginas = new int[n];
+    cout << "Numeros das paginas na ordem de leitura: ";
+    for (int i = 0; i < n; i++) cin >> paginas[i];
 
-    No* inicio = copiaVetor(nullptr, vetor, n);
+    No* inicio = copiarParaLista(nullptr, paginas, n);
     for (No* p = inicio; p != nullptr; p = p->proximo)
-        cout << p->valor << " ";
+        cout << p->pagina << " ";
     cout << endl;
 
     while (inicio != nullptr) {
@@ -44,6 +47,6 @@ int main() {
         inicio = inicio->proximo;
         delete removido;
     }
-    delete[] vetor;
+    delete[] paginas;
     return 0;
 }

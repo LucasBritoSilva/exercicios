@@ -1,13 +1,13 @@
 /*
- * Bubble Sort com flag — vendas da lanchonete
+ * Bubble Sort com flag — vendas do Baratie
  * ---------------------------------------------------------------------------
- * Enunciado: uma lanchonete registrou quantos lanches cada um de 6 atendentes
- *            vendeu: [4, 3, 1, 5, 6, 7]. Ordene esse vetor em ordem crescente
+ * Enunciado: Zeff anotou os pratos vendidos por seis garçons do Baratie no
+ *            almoço. Ordene as quantidades [4, 3, 1, 5, 6, 7] em ordem crescente
  *            usando o Bubble Sort com flag (parada antecipada).
  * Entrada  : nenhuma (o vetor de vendas está fixo no código).
  * Saída    : o vetor de vendas antes e depois da ordenação.
- * Exemplo  : Vendas originais: 4 3 1 5 6 7
- *            Vendas ordenadas: 1 3 4 5 6 7
+ * Exemplo  : Pratos vendidos no Baratie: 4 3 1 5 6 7
+ *            Vendas em ordem crescente: 1 3 4 5 6 7
  */
 
 #include <iostream>
@@ -46,16 +46,16 @@ void imprimir(int a[], int n) {
 }
 
 int main() {
-    int vendas[] = {4, 3, 1, 5, 6, 7};   // lanches vendidos por cada atendente
+    int pratosVendidos[] = {4, 3, 1, 5, 6, 7};   // pratos vendidos por garçom
     int n = 6;
 
-    cout << "Vendas originais: ";
-    imprimir(vendas, n);
+    cout << "Pratos vendidos no Baratie: ";
+    imprimir(pratosVendidos, n);
 
-    bubble_sort(vendas, n);
+    bubble_sort(pratosVendidos, n);
 
-    cout << "Vendas ordenadas: ";
-    imprimir(vendas, n);
+    cout << "Vendas em ordem crescente: ";
+    imprimir(pratosVendidos, n);
 
     return 0;
 }

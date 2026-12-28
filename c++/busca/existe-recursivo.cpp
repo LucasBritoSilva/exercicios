@@ -1,17 +1,19 @@
 /*
  * Existe? — verificação recursiva
  * ---------------------------------------------------------------------------
+ * Contexto : Iceburg precisa saber se um navio passou por Water 7. O último
+ *            código registrado é o primeiro que a função confere.
  * Objetivo : verificar se um número x está presente em um vetor, de forma
  *            recursiva: examina o último elemento e, se não for x, repete a
  *            verificação para os n-1 primeiros. Não exige vetor ordenado.
- * Entrada  : 1) a quantidade n de elementos (de 1 a 100);
- *            2) o número x que deseja procurar;
- *            3) os n elementos do vetor (o programa pede um por vez).
- * Saída    : informa se x está ou não no vetor.
+ * Entrada  : 1) a quantidade n de navios (de 1 a 100);
+ *            2) o código x do navio procurado;
+ *            3) os n códigos dos navios (um por vez).
+ * Saída    : informa se o navio aparece no registro do porto.
  * Exemplo  : Entrada:  5        (quantidade)
- *                      3        (numero procurado)
- *                      1, 2, 3, 4, 5   (um elemento por vez)
- *            Saída:    O numero 3 esta no vetor.
+ *                      3        (código procurado)
+ *                      1 2 3 4 5   (um código por vez)
+ *            Saída:    O navio 3 esta no registro.
  */
 
 #include <iostream>
@@ -31,30 +33,30 @@ bool existe_recursivo(int a[], int n, int x) {
 }
 
 int main() {
-    int n, x;
-    int a[MAX_ELEMENTOS];
+    int n, codigo;
+    int navios[MAX_ELEMENTOS];
 
-    cout << "Digite a quantidade de elementos do vetor (1 a " << MAX_ELEMENTOS << "): ";
+    cout << "Navios registrados em Water 7 (1 a " << MAX_ELEMENTOS << "): ";
     while (!(cin >> n) || n < 1 || n > MAX_ELEMENTOS) {
         cin.clear();                                // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');                     // descarta o restante da linha
         cout << "Valor invalido. Digite uma quantidade de 1 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite o numero que deseja procurar: ";
-    cin >> x;
+    cout << "Codigo do navio procurado: ";
+    cin >> codigo;
 
-    cout << "Digite os " << n << " elementos do vetor:" << endl;
+    cout << "Digite os " << n << " codigos de navios:" << endl;
     for (int i = 0; i < n; i++) {
-        cout << "Elemento " << i + 1 << ": ";
-        cin >> a[i];
+        cout << "Navio " << i + 1 << ": ";
+        cin >> navios[i];
     }
 
     cout << endl;
-    if (existe_recursivo(a, n, x)) {
-        cout << "O numero " << x << " esta no vetor." << endl;
+    if (existe_recursivo(navios, n, codigo)) {
+        cout << "O navio " << codigo << " esta no registro." << endl;
     } else {
-        cout << "O numero " << x << " nao esta no vetor." << endl;
+        cout << "O navio " << codigo << " nao esta no registro." << endl;
     }
 
     return 0;

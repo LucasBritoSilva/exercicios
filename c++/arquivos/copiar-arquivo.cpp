@@ -1,15 +1,17 @@
 /*
- * Copiar um arquivo de texto
+ * Copiar um arquivo de texto — diário do Going Merry
  * ---------------------------------------------------------------------------
+ * Contexto : Nami quer uma cópia do diário de bordo antes de desembarcar.
  * Objetivo : exemplo de manipulação de arquivos (Exemplo 1 da série): lê
  *            "original.txt" letra por letra (fgetc) e escreve cada letra em
  *            "copia.txt" (fputc). Se copia.txt já existir, será sobrescrito.
  * Preparo  : crie o arquivo original.txt na MESMA pasta de onde o programa
- *            será executado, com qualquer texto dentro. Exemplo no terminal:
- *                echo Ola, mundo! > original.txt
+ *            será executado. Escreva, por exemplo, a linha abaixo.
+ *                Diario de Nami - Proxima parada: Alabasta.
  * Entrada  : nenhuma digitada; o programa lê o arquivo original.txt.
- * Saída    : o arquivo copia.txt e a mensagem "Arquivo copiado!".
+ * Saída    : o arquivo copia.txt e a mensagem "Diario copiado para copia.txt!".
  *            Se original.txt não existir, o programa avisa e termina.
+ * Exemplo  : copia.txt contém a mesma linha do diário de Nami.
  */
 
 #include <cstdio>      // fopen, fclose, fgetc, fputc
@@ -25,7 +27,7 @@ int main() {
     origem = fopen("original.txt", "r");
     if (origem == nullptr) {                     // nullptr = não conseguiu abrir
         cout << "Nao consegui abrir original.txt." << endl;
-        cout << "Crie esse arquivo na pasta atual (ex.: echo Ola, mundo! > original.txt) e execute de novo." << endl;
+        cout << "Salve o diario em original.txt na pasta atual e execute de novo." << endl;
         return 1;
     }
 
@@ -49,6 +51,6 @@ int main() {
     fclose(origem);
     fclose(destino);
 
-    cout << "Arquivo copiado!" << endl;
+    cout << "Diario copiado para copia.txt!" << endl;
     return 0;
 }

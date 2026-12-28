@@ -1,27 +1,28 @@
 /*
  * Remover todos os nós de uma lista duplamente encadeada
  * ---------------------------------------------------------------------------
+ * Contexto : ao fim da viagem do Puffing Tom, a estação de Water 7 descarta
+ *            a lista de vagões. Libere cada nó da composição.
  * Objetivo : apaga cada nó da lista e deixa o ponteiro inicial nulo,
  *            liberando a memória dos quatro elementos de demonstração.
  * Entrada  : nenhuma entrada pelo teclado; o programa cria uma lista
  *            de quatro inteiros (4, 2, 8, 1) diretamente no código.
- * Saída    : exibe a lista antes da remoção e a lista vazia depois,
- *            identificadas pelas mensagens "Antes:" e "Depois:".
+ * Saída    : a composição inicial e a lista vazia após a viagem.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Depois: 
+ *            Saída:    Vagoes do Puffing Tom: 4 2 8 1
+ *                      Lista apos a viagem:
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int numeroVagao;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int numeroVagao) {
+    No* novo = new No{numeroVagao, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -34,7 +35,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->numeroVagao << " ";
     cout << "\n";
 }
 
@@ -46,7 +47,7 @@ void liberar(No*& inicio) {
     }
 }
 
-// Complexidade: O(n), pois cada no e removido uma vez.
+// Complexidade: O(n), pois cada nó é removido uma vez.
 void removerTodos(No*& inicio) {
     liberar(inicio);
 }
@@ -57,9 +58,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
+    cout << "Vagoes do Puffing Tom: "; mostrar(inicio);
     removerTodos(inicio);
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Lista apos a viagem: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

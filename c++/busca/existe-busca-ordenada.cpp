@@ -1,14 +1,16 @@
 /*
  * Existe? — busca binária que devolve 1 ou 0
  * ---------------------------------------------------------------------------
- * Objetivo : dizer se o número x existe em um vetor ORDENADO (crescente) usando
+ * Contexto : em outra seção do catálogo de Akuma no Mi, Vegapunk quer uma
+ *            resposta numérica para cada consulta.
+ * Objetivo : dizer se o código x existe em um vetor ORDENADO (crescente) usando
  *            busca binária. A função existe() devolve 1 (existe) ou 0 (não
  *            existe). É o mesmo algoritmo de busca-binaria.cpp, mudando apenas
  *            o tipo do retorno e a ordem dos parâmetros.
- * Entrada  : o número x (o vetor está fixo no código: 2 4 6 8 10 12 14).
+ * Entrada  : o código x (o vetor está fixo no código: 2 4 6 8 10 12 14).
  * Saída    : informa se x existe e qual valor existe() devolveu.
- * Exemplo  : Entrada: 8  ->  8 existe no vetor (existe() devolveu 1).
- *            Entrada: 5  ->  5 nao existe no vetor (existe() devolveu 0).
+ * Exemplo  : Entrada: 8  ->  8 existe no catalogo (existe() devolveu 1).
+ *            Entrada: 5  ->  5 nao existe no catalogo (existe() devolveu 0).
  */
 
 #include <iostream>
@@ -36,23 +38,23 @@ int existe(int n, int v[], int x) {
 }
 
 int main() {
-    int v[] = {2, 4, 6, 8, 10, 12, 14}; // vetor ORDENADO usado na busca
+    int codigos[] = {2, 4, 6, 8, 10, 12, 14}; // vetor ORDENADO usado na busca
     int n = 7;
-    int x;
+    int codigo;
 
-    cout << "Vetor ordenado: ";
+    cout << "Codigos de frutas catalogadas: ";
     for (int i = 0; i < n; i++) {
-        cout << v[i] << " ";
+        cout << codigos[i] << " ";
     }
     cout << endl;
 
-    cout << "Digite o numero que deseja procurar: ";
-    cin >> x;
+    cout << "Codigo da fruta procurada: ";
+    cin >> codigo;
 
-    if (existe(n, v, x) == 1) {
-        cout << x << " existe no vetor (existe() devolveu 1)." << endl;
+    if (existe(n, codigos, codigo) == 1) {
+        cout << codigo << " existe no catalogo (existe() devolveu 1)." << endl;
     } else {
-        cout << x << " nao existe no vetor (existe() devolveu 0)." << endl;
+        cout << codigo << " nao existe no catalogo (existe() devolveu 0)." << endl;
     }
 
     return 0;

@@ -1,20 +1,26 @@
 /*
- * Fila de atendimento da emergência de um hospital
+ * Fila de atendimento no hospital de Drum
  * ---------------------------------------------------------------------------
+ * Contexto : Chopper vai atender os Chapéus de Palha no hospital de Drum.
+ *            Nesta simulação, a prioridade fica registrada na ficha.
  * Objetivo : gerenciar a fila de atendimento com uma fila encadeada que guarda
  *            ponteiros para o início (frente) e para o fim (cauda), de modo que
- *            a inserção seja O(1). Cada nó contém nome, CPF, idade e nível de
+ *            a inserção seja O(1). Cada nó contém nome, ficha, idade e nível de
  *            prioridade do paciente (1 = baixa, 2 = média, 3 = alta). A
  *            prioridade é apenas um dado do paciente: a ordem de atendimento
  *            continua sendo a de chegada (FIFO), como pede o enunciado.
- * Entrada  : a quantidade de pacientes (mínimo 4) e, para cada um: nome
- *            completo (pode ter espaços), CPF (apenas texto — use dados
- *            fictícios), idade e prioridade (1, 2 ou 3).
+ * Entrada  : a quantidade de pacientes (4 a 1000) e, para cada um: nome
+ *            completo (pode ter espaços), código da ficha (texto sem espaços),
+ *            idade (0 a 150) e prioridade (1, 2 ou 3).
  * Saída    : a fila após o cadastro, os dados dos dois pacientes atendidos e
  *            o estado final da fila.
- * Exemplo  : Pacientes: Ana (prioridade 3), Bruno (1), Carla (2), Davi (3)
- *            Atendidos: Ana e Bruno
- *            Fila final: Carla, Davi
+ * Exemplo  : digite 4 e, em seguida, os dados abaixo, um campo por linha.
+ *            Monkey D. Luffy / DR-01 / 19 / 3
+ *            Usopp / DR-02 / 19 / 1
+ *            Nami / DR-03 / 20 / 2
+ *            Sanji / DR-04 / 21 / 3
+ *            Atendidos por Chopper na ordem de chegada: Monkey D. Luffy e Usopp
+ *            Fila final: Nami, Sanji
  */
 #include <iostream>
 #include <string>
@@ -25,7 +31,7 @@ const int ATENDIMENTOS = 2;                  // quantidade de remoções realiza
 
 struct Paciente {
     string nome;
-    string cpf;
+    string ficha;
     int idade;
     int prioridade;
 };
@@ -47,10 +53,10 @@ void criarFilaVazia(Fila& fila) {
 }
 
 // (b) Aloca um novo nó com os dados do paciente.
-No* criarPaciente(string nome, string cpf, int idade, int prioridade) {
+No* criarPaciente(string nome, string ficha, int idade, int prioridade) {
     No* novo = new No;
     novo->dados.nome = nome;
-    novo->dados.cpf = cpf;
+    novo->dados.ficha = ficha;
     novo->dados.idade = idade;
     novo->dados.prioridade = prioridade;
     novo->proximo = nullptr;
@@ -72,7 +78,7 @@ string textoPrioridade(int prioridade) {
 
 void mostrarPaciente(const Paciente& paciente) {
     cout << "Nome: " << paciente.nome << endl;
-    cout << "CPF: " << paciente.cpf << endl;
+    cout << "Ficha: " << paciente.ficha << endl;
     cout << "Idade: " << paciente.idade << endl;
     cout << "Prioridade: " << textoPrioridade(paciente.prioridade) << endl;
 }
@@ -88,7 +94,7 @@ void desenfileirar(Fila& fila) {
     fila.inicio = removido->proximo;
     if (fila.inicio == nullptr) fila.fim = nullptr;
 
-    cout << "Paciente atendido:" << endl;
+    cout << "Paciente atendido por Chopper:" << endl;
     mostrarPaciente(removido->dados);
     delete removido;
 }
@@ -134,30 +140,30 @@ int main() {
     int quantidade;
     criarFilaVazia(fila);
 
-    cout << "Quantidade de pacientes (minimo " << MIN_PACIENTES << "): ";
+    cout << "Pacientes no hospital de Drum (minimo " << MIN_PACIENTES << "): ";
     quantidade = lerInteiro(MIN_PACIENTES, 1000);
 
     for (int i = 0; i < quantidade; i++) {
-        string nome, cpf;
+        string nome, ficha;
         int idade, prioridade;
 
         cout << endl << "Paciente " << i + 1 << endl;
         cout << "Nome completo: ";
         getline(cin >> ws, nome);            // "cin >> ws" descarta o Enter que sobrou da leitura anterior
-        cout << "CPF (apenas texto, ex.: 000.000.000-00): ";
-        cin >> cpf;
+        cout << "Codigo da ficha (sem espacos, ex.: DR-01): ";
+        cin >> ficha;
         cout << "Idade: ";
         idade = lerInteiro(0, 150);
         cout << "Prioridade (1 = baixa, 2 = media, 3 = alta): ";
         prioridade = lerInteiro(1, 3);
 
-        enfileirar(fila, criarPaciente(nome, cpf, idade, prioridade));
+        enfileirar(fila, criarPaciente(nome, ficha, idade, prioridade));
     }
 
     cout << endl << "========== FILA APOS O CADASTRO ==========" << endl;
     exibirFila(fila);
 
-    cout << endl << "========== ATENDIMENTOS ==========" << endl;
+    cout << endl << "========== CONSULTAS COM CHOPPER ==========" << endl;
     for (int i = 0; i < ATENDIMENTOS; i++) {
         cout << endl;
         desenfileirar(fila);

@@ -1,15 +1,18 @@
 /*
  * Merge Sort em ordem DECRESCENTE
  * ---------------------------------------------------------------------------
+ * Contexto : a Marinha está montando um mural de procurados do East Blue.
+ *            Ordene as oito recompensas fictícias, em milhões de berries,
+ *            para que a maior apareça primeiro.
  * Objetivo : ordenar o vetor {8, 3, 6, 2, 7, 1, 5, 4} do MAIOR para o MENOR
  *            com o Merge Sort: o vetor é dividido ao meio, cada metade é
  *            ordenada recursivamente e as duas são intercaladas. Diferente de
  *            merge-sort.cpp, aqui a intercalação escolhe sempre o MAIOR dos
  *            dois elementos comparados.
  * Entrada  : nenhuma (o vetor está fixo no código).
- * Saída    : o vetor antes e depois da ordenação.
- * Exemplo  : Antes:  8 3 6 2 7 1 5 4
- *            Depois: 8 7 6 5 4 3 2 1
+ * Saída    : as recompensas antes e depois da ordenação.
+ * Exemplo  : Recompensas (milhoes de berries): 8 3 6 2 7 1 5 4
+ *            Da maior para a menor: 8 7 6 5 4 3 2 1
  */
 
 #include <iostream>
@@ -70,16 +73,16 @@ void imprimir(int v[], int n) {
 }
 
 int main() {
-    int v[] = {8, 3, 6, 2, 7, 1, 5, 4};
+    int recompensas[] = {8, 3, 6, 2, 7, 1, 5, 4};
     int n = 8;
 
-    cout << "Antes:  ";
-    imprimir(v, n);
+    cout << "Recompensas (milhoes de berries): ";
+    imprimir(recompensas, n);
 
-    mergeSort(v, 0, n - 1);
+    mergeSort(recompensas, 0, n - 1);
 
-    cout << "Depois: ";
-    imprimir(v, n);
+    cout << "Da maior para a menor: ";
+    imprimir(recompensas, n);
 
     return 0;
 }

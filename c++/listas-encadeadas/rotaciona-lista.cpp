@@ -1,13 +1,16 @@
 /*
- * Move o primeiro nó de uma lista para o final.
- * Entrada: quantidade de valores e os valores.
- * Saída: lista rotacionada uma posição à esquerda.
+ * Rotação de uma lista — vigia no Thousand Sunny
+ * Ao fim do turno, o primeiro vigia dos Chapéus de Palha passa para o fim
+ * da escala. Mova o primeiro nó da lista para o final.
+ * Entrada: quantidade de vigias e códigos dos tripulantes na ordem dos turnos.
+ * Saída: escala após uma rotação à esquerda.
+ * Exemplo: 4  3 1 7 2 -> 1 7 2 3
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int codigoVigia;
     No* proximo;
 };
 
@@ -25,28 +28,28 @@ No* rotaciona(No* inicio) {
 }
 
 int main() {
-    int n, valor;
-    No* inicio = nullptr;
+    int n, codigoVigia;
+    No* escala = nullptr;
     No* fim = nullptr;
 
-    cout << "Quantidade de valores: ";
+    cout << "Quantidade de vigias e codigos na ordem dos turnos: ";
     cin >> n;
     for (int i = 0; i < n; i++) {
-        cin >> valor;
-        No* novo = new No{valor, nullptr};
-        if (inicio == nullptr) inicio = novo;
+        cin >> codigoVigia;
+        No* novo = new No{codigoVigia, nullptr};
+        if (escala == nullptr) escala = novo;
         else fim->proximo = novo;
         fim = novo;
     }
 
-    inicio = rotaciona(inicio);
-    for (No* p = inicio; p != nullptr; p = p->proximo)
-        cout << p->valor << " ";
+    escala = rotaciona(escala);
+    for (No* p = escala; p != nullptr; p = p->proximo)
+        cout << p->codigoVigia << " ";
     cout << endl;
 
-    while (inicio != nullptr) {
-        No* removido = inicio;
-        inicio = inicio->proximo;
+    while (escala != nullptr) {
+        No* removido = escala;
+        escala = escala->proximo;
         delete removido;
     }
     return 0;

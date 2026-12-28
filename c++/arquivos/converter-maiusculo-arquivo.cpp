@@ -1,6 +1,8 @@
 /*
  * Converter texto para maiúsculas (letra por letra)
  * ---------------------------------------------------------------------------
+ * Contexto : os Chapéus de Palha vão afixar o aviso de Sanji no convés.
+ *            Use letras sem acentos para a conversão com toupper.
  * Objetivo : exemplo de manipulação de arquivos de texto (Exemplo 3 da série,
  *            junto com copiar-arquivo.cpp e mesclar-arquivo.cpp), em duas partes:
  *            Parte 1 grava um texto em "minusculo.txt";
@@ -9,8 +11,8 @@
  * Entrada  : nenhuma. O programa cria sozinho o minusculo.txt.
  * Saída    : os arquivos minusculo.txt e maiusculo.txt, criados na pasta de onde
  *            o programa é executado, e uma mensagem de confirmação.
- * Exemplo  : minusculo.txt -> Meu primeiro teste com arquivos
- *            maiusculo.txt -> MEU PRIMEIRO TESTE COM ARQUIVOS
+ * Exemplo  : minusculo.txt -> Luffy, deixe carne para os outros!
+ *            maiusculo.txt -> LUFFY, DEIXE CARNE PARA OS OUTROS!
  */
 
 #include <cctype>      // toupper: transforma uma letra em maiúscula
@@ -23,14 +25,14 @@ int main() {
     FILE* maiusculo;
     int c;                                       // guarda a letra lida (int por causa do EOF)
 
-    // ---------- PARTE 1: escrever o texto original ----------
+    // ---------- PARTE 1: escrever o aviso de Sanji ----------
     minusculo = fopen("minusculo.txt", "w");     // "w" = escrever (cria o arquivo ou apaga o conteúdo antigo)
     if (minusculo == nullptr) {                  // nullptr = não conseguiu abrir
         cout << "Erro ao criar minusculo.txt" << endl;
         return 1;
     }
 
-    fputs("Meu primeiro teste com arquivos\n", minusculo);   // fputs escreve uma string inteira de uma vez
+    fputs("Luffy, deixe carne para os outros!\n", minusculo);   // fputs escreve uma string inteira de uma vez
     fclose(minusculo);                           // fecha para garantir que o texto foi gravado
 
     // ---------- PARTE 2: ler e converter ----------
@@ -57,6 +59,6 @@ int main() {
     fclose(minusculo);
     fclose(maiusculo);
 
-    cout << "Pronto! Veja o arquivo maiusculo.txt" << endl;
+    cout << "Recado para os Chapeus de Palha gravado em maiusculo.txt." << endl;
     return 0;
 }

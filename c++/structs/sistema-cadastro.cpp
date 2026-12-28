@@ -1,112 +1,113 @@
 /*
- * Sistema de cadastro de pessoas
+ * Cadastro de marinheiros em Marineford
  * ---------------------------------------------------------------------------
- * Objetivo : cadastrar pessoas (nome, CPF, renda mensal e idade) e listá-las
- *            com duas situações calculadas: Imposto de Renda (isento até a renda
- *            de 5000, contribuinte acima disso — regra simplificada do exercício)
- *            e aposentadoria (aposentado a partir de 65 anos; antes disso, mostra
- *            quantos anos faltam). Os dados ficam em um vetor de estruturas.
- * Entrada  : um menu (1 = incluir, 2 = listar, 3 = sair). Ao incluir, digite:
- *            nome completo (pode ter espaços), CPF (apenas texto, sem validação —
- *            use dados fictícios), renda mensal (use PONTO nos decimais, ex.:
- *            3500.50) e idade em anos.
- * Saída    : a lista de pessoas cadastradas com IR e aposentadoria.
- * Exemplo  : Incluir: Ana Souza / 000.000.000-00 / 3000 / 65
- *            Listar:  IR: Isento
- *                     Aposentadoria: Aposentado
+ * Objetivo : guardar os dados dos marinheiros em um vetor de estruturas.
+ *            Para cada um, calcular a contribuição ao fundo da Marinha e
+ *            a situação em relação à reserva. As regras são fictícias.
+ *            O limite de isenção é 5000 na unidade de entrada (5 milhões
+ *            de berries). Acima disso há contribuição. Aos 65 anos o marinheiro
+ *            entra na reserva. Antes disso, informe quantos anos faltam.
+ * Entrada  : um menu (1 = incluir, 2 = listar, 3 = sair). Ao incluir, digite
+ *            nome (pode ter espaços), matrícula (texto sem espaços), soldo
+ *            em milhares de berries (use ponto nos decimais) e idade em anos.
+ * Saída    : dados de cada marinheiro, contribuição e situação na carreira.
+ * Exemplo  : 1 / Monkey D. Garp / MAR-017 / 3000 / 65 / 2 / 3
+ *            Trecho da listagem com dados simulados
+ *            Fundo da Marinha: Isento
+ *            Situacao: Na reserva
  */
 
 #include <iostream>
 #include <string>
 using namespace std;
 
-const int MAX_PESSOAS = 100;                 // capacidade do cadastro
-const float LIMITE_ISENCAO_IR = 5000.0f;     // renda mensal até este valor: isento (valor didático)
-const int IDADE_APOSENTADORIA = 65;          // idade a partir da qual a pessoa é considerada aposentada
+const int MAX_MARINHEIROS = 100;          // capacidade do cadastro
+const float LIMITE_ISENCAO = 5000.0f;     // limite de isenção em milhares de berries
+const int IDADE_RESERVA = 65;               // idade para entrar na reserva
 
-struct Pessoa {
+struct Marinheiro {
     string nome;
-    string cpf;
-    float renda;
+    string matricula;
+    float soldo;
     int idade;
-    string ir;                               // "Isento" ou "Contribuinte"
-    string aposentadoria;                    // situação em relação à aposentadoria
+    string contribuicao;                      // "Isento" ou "Contribuinte"
+    string reserva;                           // situação do marinheiro na carreira
 };
 
-// Informa se a pessoa é isenta ou contribuinte do Imposto de Renda, conforme a renda.
-string situacaoIR(float renda) {
-    if (renda <= LIMITE_ISENCAO_IR) {
+// O soldo determina a contribuição ao fundo da Marinha.
+string situacaoContribuicao(float soldo) {
+    if (soldo <= LIMITE_ISENCAO) {
         return "Isento";
     }
     return "Contribuinte";
 }
 
-// Informa se a pessoa já é aposentada ou quantos anos faltam para a aposentadoria.
-string situacaoAposentadoria(int idade) {
-    if (idade < IDADE_APOSENTADORIA) {
-        int anos = IDADE_APOSENTADORIA - idade;
+// Informa se o marinheiro está na reserva ou quantos anos faltam.
+string situacaoReserva(int idade) {
+    if (idade < IDADE_RESERVA) {
+        int anos = IDADE_RESERVA - idade;
         if (anos == 1) {
-            return "Falta 1 ano para aposentar";
+            return "Falta 1 ano para entrar na reserva";
         }
-        return "Faltam " + to_string(anos) + " anos para aposentar";
+        return "Faltam " + to_string(anos) + " anos para entrar na reserva";
     }
-    return "Aposentado";
+    return "Na reserva";
 }
 
-// Lê os dados de uma pessoa e guarda na posição pos do vetor.
-void cadastrarPessoa(Pessoa pessoas[], int pos) {
-    cout << "Nome completo: ";
-    getline(cin >> ws, pessoas[pos].nome);       // "cin >> ws" descarta o Enter que sobrou da leitura anterior
+// Lê os dados de um marinheiro e guarda na posição pos do vetor.
+void cadastrarMarinheiro(Marinheiro marinheiros[], int pos) {
+    cout << "Nome do marinheiro: ";
+    getline(cin >> ws, marinheiros[pos].nome);  // descarta o Enter da leitura anterior
 
-    cout << "CPF (apenas texto, ex.: 000.000.000-00): ";
-    cin >> pessoas[pos].cpf;
+    cout << "Matricula (sem espacos, ex.: MAR-017): ";
+    cin >> marinheiros[pos].matricula;
 
-    cout << "Renda mensal em reais (use ponto, ex.: 3500.50): ";
-    while (!(cin >> pessoas[pos].renda) || pessoas[pos].renda < 0) {
+    cout << "Soldo mensal em mil berries (use ponto, ex.: 3500.50): ";
+    while (!(cin >> marinheiros[pos].soldo) || marinheiros[pos].soldo < 0) {
         cin.clear();                             // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');                  // descarta o restante da linha
-        cout << "Valor invalido. Digite uma renda maior ou igual a 0: ";
+        cout << "Valor invalido. Digite um soldo maior ou igual a 0: ";
     }
 
     cout << "Idade em anos: ";
-    while (!(cin >> pessoas[pos].idade) || pessoas[pos].idade < 0) {
+    while (!(cin >> marinheiros[pos].idade) || marinheiros[pos].idade < 0) {
         cin.clear();
         cin.ignore(1000, '\n');
         cout << "Valor invalido. Digite uma idade maior ou igual a 0: ";
     }
 
-    pessoas[pos].ir = situacaoIR(pessoas[pos].renda);
-    pessoas[pos].aposentadoria = situacaoAposentadoria(pessoas[pos].idade);
+    marinheiros[pos].contribuicao = situacaoContribuicao(marinheiros[pos].soldo);
+    marinheiros[pos].reserva = situacaoReserva(marinheiros[pos].idade);
 }
 
-// Mostra os dados de todas as pessoas cadastradas.
-void listarPessoas(const Pessoa pessoas[], int total) {
+// Mostra os dados de todos os marinheiros cadastrados.
+void listarMarinheiros(const Marinheiro marinheiros[], int total) {
     if (total == 0) {
-        cout << "Nenhuma pessoa cadastrada ainda." << endl;
+        cout << "Nenhum marinheiro cadastrado ainda." << endl;
         return;
     }
 
     for (int i = 0; i < total; i++) {
         cout << endl;
-        cout << "Nome: " << pessoas[i].nome << endl;
-        cout << "CPF: " << pessoas[i].cpf << endl;
-        cout << "Renda: " << pessoas[i].renda << endl;
-        cout << "Idade: " << pessoas[i].idade << endl;
-        cout << "IR: " << pessoas[i].ir << endl;
-        cout << "Aposentadoria: " << pessoas[i].aposentadoria << endl;
+        cout << "Nome: " << marinheiros[i].nome << endl;
+        cout << "Matricula: " << marinheiros[i].matricula << endl;
+        cout << "Soldo em mil berries: " << marinheiros[i].soldo << endl;
+        cout << "Idade: " << marinheiros[i].idade << endl;
+        cout << "Fundo da Marinha: " << marinheiros[i].contribuicao << endl;
+        cout << "Situacao: " << marinheiros[i].reserva << endl;
     }
 }
 
 int main() {
-    Pessoa pessoas[MAX_PESSOAS];
-    int totalPessoas = 0;
+    Marinheiro marinheiros[MAX_MARINHEIROS];
+    int totalMarinheiros = 0;
     int opcao;
 
     do {
         cout << endl;
-        cout << "========== MENU ==========" << endl;
-        cout << "1 - Incluir pessoa" << endl;
-        cout << "2 - Listar pessoas" << endl;
+        cout << "========== MARINHA DE MARINEFORD ==========" << endl;
+        cout << "1 - Incluir marinheiro" << endl;
+        cout << "2 - Listar marinheiros" << endl;
         cout << "3 - Sair" << endl;
         cout << "Escolha uma opcao (1 a 3): ";
         while (!(cin >> opcao) || opcao < 1 || opcao > 3) {
@@ -116,15 +117,15 @@ int main() {
         }
 
         if (opcao == 1) {
-            if (totalPessoas == MAX_PESSOAS) {
-                cout << "O cadastro esta cheio (" << MAX_PESSOAS << " pessoas)." << endl;
+            if (totalMarinheiros == MAX_MARINHEIROS) {
+                cout << "O cadastro esta cheio (" << MAX_MARINHEIROS << " marinheiros)." << endl;
             } else {
-                cadastrarPessoa(pessoas, totalPessoas);
-                totalPessoas++;
-                cout << "Pessoa cadastrada!" << endl;
+                cadastrarMarinheiro(marinheiros, totalMarinheiros);
+                totalMarinheiros++;
+                cout << "Marinheiro cadastrado!" << endl;
             }
         } else if (opcao == 2) {
-            listarPessoas(pessoas, totalPessoas);
+            listarMarinheiros(marinheiros, totalMarinheiros);
         }
     } while (opcao != 3);
 

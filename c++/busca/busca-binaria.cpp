@@ -1,15 +1,18 @@
 /*
- * Busca binária em vetor ordenado
+ * Busca binária no catálogo de frutas do diabo
  * ---------------------------------------------------------------------------
- * Objetivo : verificar se um número existe em um vetor ORDENADO (crescente),
+ * Contexto : Vegapunk consulta um catálogo de frutas do diabo (Akuma no Mi).
+ *            Cada fruta tem um código inteiro, como 7 para a Mera Mera no Mi.
+ *            Os códigos deste exercício são fictícios.
+ * Objetivo : verificar se o código x existe em um vetor ORDENADO (crescente),
  *            dividindo a região de busca ao meio a cada passo.
  *            Invariante do laço: v[esq] < x <= v[dir], com esq = -1 e dir = n
  *            nas extremidades (posições imaginárias antes e depois do vetor).
- * Entrada  : o número x que deseja procurar (o vetor está fixo no código:
+ * Entrada  : o código x da fruta (o vetor está fixo no código:
  *            1 3 5 7 9 11 13).
  * Saída    : informa se x foi encontrado ou não.
- * Exemplo  : Entrada: 7  ->  7 foi encontrado no vetor.
- *            Entrada: 8  ->  8 nao foi encontrado no vetor.
+ * Exemplo  : Entrada: 7  ->  7 foi encontrado no catalogo.
+ *            Entrada: 8  ->  8 nao foi encontrado no catalogo.
  */
 
 #include <iostream>
@@ -34,23 +37,23 @@ bool busca_binaria(int v[], int n, int x) {
 }
 
 int main() {
-    int v[] = {1, 3, 5, 7, 9, 11, 13};  // vetor ORDENADO usado na busca
+    int codigos[] = {1, 3, 5, 7, 9, 11, 13};  // códigos fictícios em ordem crescente
     int n = 7;
-    int x;
+    int codigo;
 
-    cout << "Vetor ordenado: ";
+    cout << "Catalogo de Akuma no Mi (codigos em ordem): ";
     for (int i = 0; i < n; i++) {
-        cout << v[i] << " ";
+        cout << codigos[i] << " ";
     }
     cout << endl;
 
-    cout << "Digite o numero que deseja procurar: ";
-    cin >> x;
+    cout << "Codigo da fruta procurada: ";
+    cin >> codigo;
 
-    if (busca_binaria(v, n, x)) {
-        cout << x << " foi encontrado no vetor." << endl;
+    if (busca_binaria(codigos, n, codigo)) {
+        cout << codigo << " foi encontrado no catalogo." << endl;
     } else {
-        cout << x << " nao foi encontrado no vetor." << endl;
+        cout << codigo << " nao foi encontrado no catalogo." << endl;
     }
 
     return 0;

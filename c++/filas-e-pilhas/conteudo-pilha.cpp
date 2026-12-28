@@ -1,17 +1,20 @@
 /*
- * Conteúdo de uma pilha após uma sequência de operações
+ * Pilha de pratos do Baratie
  * ---------------------------------------------------------------------------
+ * Contexto : Zeff empilha os pratos numerados que chegam da lavagem. O último
+ *            a entrar é o primeiro a sair. Compare a ordem das retiradas
+ *            com a dos pedidos em conteudo-fila.cpp.
  * Objetivo : simular, com uma pilha encadeada inicialmente vazia, a sequência
  *            empilha(5), empilha(3), desempilha(), empilha(2), empilha(8),
  *            desempilha(), desempilha(), empilha(9), empilha(1), desempilha(),
  *            empilha(7), empilha(6), desempilha(), desempilha(), empilha(4),
  *            desempilha(), desempilha() e mostrar a pilha após cada passo.
- *            Também permite empilhar e desempilhar valores manualmente.
+ *            Também permite empilhar e desempilhar pratos manualmente.
  * Entrada  : um menu (1 = executar a sequência do exercício, 2 = empilhar,
  *            3 = desempilhar, 4 = mostrar a pilha, 5 = sair).
  * Saída    : o conteúdo da pilha (do topo para a base) após cada operação.
- * Exemplo  : Opção 1 -> ... desempilha() = 9  Pilha (topo -> base): 5
- *                       Conteudo final da pilha: 5
+ * Exemplo  : Opção 1 -> ... desempilha() = 9  Pratos (topo -> base): 5
+ *                       Pratos na pilha: 5
  */
 #include <iomanip>
 #include <iostream>
@@ -21,7 +24,7 @@ using namespace std;
 const int DESEMPILHA = -1;   // na sequência do exercício, marca uma chamada a desempilha()
 
 struct No {
-    int valor;
+    int prato;
     No* proximo;
 };
 
@@ -38,32 +41,32 @@ bool pilhaVazia(const Pilha& pilha) {
 }
 
 // Complexidade: O(1).
-void empilha(Pilha& pilha, int valor) {
-    No* novo = new No{valor, pilha.topo};
+void empilha(Pilha& pilha, int prato) {
+    No* novo = new No{prato, pilha.topo};
     pilha.topo = novo;
 }
 
-// Remove o nó do topo e devolve seu valor em "valor". Retorna false se a pilha estiver vazia.
-bool desempilha(Pilha& pilha, int& valor) {
+// Remove o nó do topo e devolve o número do prato. Retorna false se a pilha estiver vazia.
+bool desempilha(Pilha& pilha, int& prato) {
     if (pilhaVazia(pilha)) return false;
     No* removido = pilha.topo;
-    valor = removido->valor;
+    prato = removido->prato;
     pilha.topo = removido->proximo;
     delete removido;
     return true;
 }
 
 void mostrar(const Pilha& pilha) {
-    cout << "Pilha (topo -> base): ";
+    cout << "Pratos (topo -> base): ";
     if (pilhaVazia(pilha)) cout << "vazia";
     for (No* atual = pilha.topo; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->prato << " ";
     cout << endl;
 }
 
 void liberar(Pilha& pilha) {
-    int valor;
-    while (desempilha(pilha, valor)) {}
+    int prato;
+    while (desempilha(pilha, prato)) {}
 }
 
 void executarSequencia(Pilha& pilha) {
@@ -74,9 +77,9 @@ void executarSequencia(Pilha& pilha) {
     liberar(pilha);                          // o exercício começa com a pilha vazia
     for (int i = 0; i < total; i++) {
         string operacao;
-        int valor;
+        int prato;
         if (sequencia[i] == DESEMPILHA) {
-            if (desempilha(pilha, valor)) operacao = "desempilha() = " + to_string(valor);
+            if (desempilha(pilha, prato)) operacao = "desempilha() = " + to_string(prato);
             else operacao = "desempilha() (vazia)";
         } else {
             empilha(pilha, sequencia[i]);
@@ -86,23 +89,23 @@ void executarSequencia(Pilha& pilha) {
         mostrar(pilha);
     }
 
-    cout << "Conteudo final da pilha: ";
+    cout << "Pratos na pilha: ";
     if (pilhaVazia(pilha)) cout << "vazia";
     for (No* atual = pilha.topo; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->prato << " ";
     cout << endl;
 }
 
 int main() {
     Pilha pilha;
-    int opcao, valor;
+    int opcao, prato;
     criarPilhaVazia(pilha);
 
     do {
         cout << endl;
-        cout << "========== PILHA ==========" << endl;
+        cout << "========== PILHA DO BARATIE ==========" << endl;
         cout << "1 - Executar a sequencia do exercicio" << endl;
-        cout << "2 - Empilhar um valor" << endl;
+        cout << "2 - Empilhar um prato" << endl;
         cout << "3 - Desempilhar" << endl;
         cout << "4 - Mostrar a pilha" << endl;
         cout << "5 - Sair" << endl;
@@ -116,16 +119,16 @@ int main() {
         if (opcao == 1) {
             executarSequencia(pilha);
         } else if (opcao == 2) {
-            cout << "Valor para empilhar: ";
-            while (!(cin >> valor)) {
+            cout << "Numero do prato: ";
+            while (!(cin >> prato)) {
                 cin.clear();
                 cin.ignore(1000, '\n');
                 cout << "Valor invalido. Digite um numero inteiro: ";
             }
-            empilha(pilha, valor);
+            empilha(pilha, prato);
             mostrar(pilha);
         } else if (opcao == 3) {
-            if (desempilha(pilha, valor)) cout << "Valor desempilhado: " << valor << endl;
+            if (desempilha(pilha, prato)) cout << "Prato retirado: " << prato << endl;
             else cout << "A pilha esta vazia." << endl;
             mostrar(pilha);
         } else if (opcao == 4) {

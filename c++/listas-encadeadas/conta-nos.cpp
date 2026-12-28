@@ -1,17 +1,20 @@
 /*
- * Conta os nós de uma lista simplesmente encadeada.
- * Entrada: quantidade de valores e os valores.
- * Saída: quantidade de nós.
+ * Contagem de nós — escalas do Going Merry
+ * Cada nó representa uma parada dos Chapéus de Palha. Voltar à mesma ilha
+ * conta como uma nova escala. Percorra a lista para contar as paradas.
+ * Entrada: quantidade de escalas e códigos inteiros das ilhas.
+ * Saída: total de escalas.
+ * Exemplo: 4  12 7 12 5 -> Total de escalas: 4
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int codigoIlha;
     No* proximo;
 };
 
-int contar(No* inicio) {
+int contarEscalas(No* inicio) {
     int quantidade = 0;
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
         quantidade++;
@@ -19,21 +22,21 @@ int contar(No* inicio) {
 }
 
 int main() {
-    int n, valor;
+    int n, codigoIlha;
     No* inicio = nullptr;
     No* fim = nullptr;
 
-    cout << "Quantidade de valores: ";
+    cout << "Quantidade de escalas e codigos das ilhas: ";
     cin >> n;
     for (int i = 0; i < n; i++) {
-        cin >> valor;
-        No* novo = new No{valor, nullptr};
+        cin >> codigoIlha;
+        No* novo = new No{codigoIlha, nullptr};
         if (inicio == nullptr) inicio = novo;
         else fim->proximo = novo;
         fim = novo;
     }
 
-    cout << "Quantidade de nos: " << contar(inicio) << endl;
+    cout << "Total de escalas: " << contarEscalas(inicio) << endl;
     while (inicio != nullptr) {
         No* removido = inicio;
         inicio = inicio->proximo;

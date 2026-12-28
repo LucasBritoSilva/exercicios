@@ -1,28 +1,30 @@
 /*
  * Contar os nós de uma lista duplamente encadeada
  * ---------------------------------------------------------------------------
+ * Contexto : na estação de Water 7, a equipe do Puffing Tom confere a
+ *            formação do trem. Cada nó representa um vagão numerado.
  * Objetivo : percorre os nós e incrementa um contador para obter
  *            quantos elementos existem, sem alterar os nós.
  * Entrada  : nenhuma entrada pelo teclado; a lista contém os
  *            quatro inteiros fixos (4, 2, 8, 1).
- * Saída    : exibe "Antes:", "Quantidade:" com o total de nós
- *            e "Depois:" com os valores não alterados.
+ * Saída    : a composição antes e depois da contagem e o total de vagões.
+ *            A contagem não altera a lista.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Quantidade: 4
- *                      Depois: 4 2 8 1 
+ *            Saída:    Vagoes antes da contagem: 4 2 8 1
+ *                      Total de vagoes: 4
+ *                      Vagoes depois da contagem: 4 2 8 1
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int numeroVagao;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int numeroVagao) {
+    No* novo = new No{numeroVagao, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -35,7 +37,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->numeroVagao << " ";
     cout << "\n";
 }
 
@@ -61,9 +63,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
-    cout << "Quantidade: " << contarElementos(inicio) << "\n";
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Vagoes antes da contagem: "; mostrar(inicio);
+    cout << "Total de vagoes: " << contarElementos(inicio) << "\n";
+    cout << "Vagoes depois da contagem: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

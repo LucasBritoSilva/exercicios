@@ -1,23 +1,30 @@
 /*
- * Pilha de chamados de suporte técnico
+ * Pilha de chamados de reparo em Water 7
  * ---------------------------------------------------------------------------
- * Objetivo : gerenciar chamados de suporte com uma pilha encadeada: o chamado
+ * Contexto : a oficina da Galley-La recebe chamados dos navios em Water 7.
+ *            O mecânico retira primeiro a ficha que ficou no topo da pilha.
+ * Objetivo : gerenciar pedidos de reparo com uma pilha encadeada: o chamado
  *            mais recente é atendido primeiro. Cada chamado tem código, nome
- *            do solicitante, departamento, descrição do problema, nível de
+ *            do solicitante, navio, descrição do problema, nível de
  *            complexidade (1 = simples, 2 = moderado, 3 = complexo) e a data e
  *            hora de abertura (estrutura DataHora). Não é permitido empilhar
  *            dois chamados com o mesmo código.
  * Entrada  : (nesta ordem)
- *            1) a quantidade de chamados (mínimo 6) e, para cada um: código,
- *               solicitante, departamento, descrição (até o Enter),
+ *            1) a quantidade de chamados (6 a 1000) e, para cada um: código,
+ *               solicitante, navio, descrição (até o Enter),
  *               complexidade, dia, mês, ano, hora e minuto;
  *            2) um chamado com código repetido, para testar a validação;
  *            3) um código existente e um código inexistente para buscar.
  * Saída    : as mensagens de abertura (ou de recusa), o resultado das duas
  *            buscas, o relatório de três atendimentos e os chamados pendentes.
- * Exemplo  : Chamados 101 a 106 abertos (106 é o último).
- *            Chamado com código 103 -> "ERRO: ja existe um chamado com o codigo 103"
- *            Busca 104 -> dados do chamado | Busca 999 -> nao localizado
+ * Exemplo  : abra os chamados 101 a 106 nessa ordem. Para o chamado 104,
+ *            digite os dados abaixo, um campo por linha.
+ *            104 / Franky / Thousand Sunny / Consertar o leme / 2 /
+ *            7 / 5 / 1525 / 8 / 30
+ *            Na etapa de duplicidade, preencha novamente todos os campos.
+ *            Código 103 -> ERRO: ja existe um chamado com o codigo 103.
+ *            Busca 104 -> Thousand Sunny, 07/05/1525 08:30 (entre outros dados)
+ *            Busca 999 -> Chamado 999 nao localizado.
  *            Atendidos: 106, 105, 104 | Pendentes: 103, 102, 101
  */
 #include <iomanip>
@@ -39,7 +46,7 @@ struct DataHora {
 struct Chamado {
     int codigo;
     string solicitante;
-    string departamento;
+    string navio;
     string descricao;
     int complexidade;
     DataHora abertura;
@@ -60,12 +67,12 @@ void criarPilhaVazia(Pilha& pilha) {
 }
 
 // (b) Aloca um novo nó com os dados do chamado.
-No* criarChamado(int codigo, string solicitante, string departamento, string descricao,
+No* criarChamado(int codigo, string solicitante, string navio, string descricao,
                  int complexidade, DataHora abertura) {
     No* novo = new No;
     novo->dados.codigo = codigo;
     novo->dados.solicitante = solicitante;
-    novo->dados.departamento = departamento;
+    novo->dados.navio = navio;
     novo->dados.descricao = descricao;
     novo->dados.complexidade = complexidade;
     novo->dados.abertura = abertura;
@@ -110,7 +117,7 @@ void mostrarDataHora(const DataHora& data) {
 void mostrarChamado(const Chamado& chamado) {
     cout << "Codigo: " << chamado.codigo << endl;
     cout << "Solicitante: " << chamado.solicitante << endl;
-    cout << "Departamento: " << chamado.departamento << endl;
+    cout << "Navio: " << chamado.navio << endl;
     cout << "Descricao: " << chamado.descricao << endl;
     cout << "Complexidade: " << textoComplexidade(chamado.complexidade) << endl;
     cout << "Abertura: ";
@@ -128,7 +135,7 @@ void atender(Pilha& pilha) {
     No* removido = pilha.topo;
     pilha.topo = removido->proximo;
 
-    cout << "------- RELATORIO DE ATENDIMENTO -------" << endl;
+    cout << "------- RELATORIO DA OFICINA -------" << endl;
     mostrarChamado(removido->dados);
     cout << "Situacao: atendido" << endl;
     cout << "----------------------------------------" << endl;
@@ -180,16 +187,16 @@ int lerInteiro(int minimo, int maximo) {
 // Lê todos os dados de um chamado e devolve o nó criado por criarChamado.
 No* lerChamado() {
     int codigo, complexidade;
-    string solicitante, departamento, descricao;
+    string solicitante, navio, descricao;
     DataHora abertura;
 
     cout << "Codigo do chamado: ";
     codigo = lerInteiro(1, 999999);
     cout << "Nome do solicitante: ";
     getline(cin >> ws, solicitante);         // "cin >> ws" descarta o Enter que sobrou da leitura anterior
-    cout << "Departamento: ";
-    getline(cin >> ws, departamento);
-    cout << "Descricao do problema: ";
+    cout << "Navio: ";
+    getline(cin >> ws, navio);
+    cout << "Reparo solicitado: ";
     getline(cin >> ws, descricao);           // a descrição termina no Enter
     cout << "Complexidade (1 = simples, 2 = moderado, 3 = complexo): ";
     complexidade = lerInteiro(1, 3);
@@ -204,7 +211,7 @@ No* lerChamado() {
     cout << "Minuto de abertura (0 a 59): ";
     abertura.minuto = lerInteiro(0, 59);
 
-    return criarChamado(codigo, solicitante, departamento, descricao, complexidade, abertura);
+    return criarChamado(codigo, solicitante, navio, descricao, complexidade, abertura);
 }
 
 int main() {
@@ -212,7 +219,7 @@ int main() {
     int quantidade, abertos = 0, codigo;
     criarPilhaVazia(pilha);
 
-    cout << "Quantidade de chamados (minimo " << MIN_CHAMADOS << "): ";
+    cout << "Chamados da Galley-La (minimo " << MIN_CHAMADOS << "): ";
     quantidade = lerInteiro(MIN_CHAMADOS, 1000);
 
     while (abertos < quantidade) {

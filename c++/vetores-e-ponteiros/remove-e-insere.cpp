@@ -1,22 +1,26 @@
 /*
  * Inserção e remoção de elementos em um vetor (iterativa e recursiva)
  * ---------------------------------------------------------------------------
+ * Contexto : Nami revisa as escalas do Thousand Sunny na Grand Line.
+ *            O vetor guarda os códigos das ilhas na ordem da viagem.
+ *            A posição de uma escala e o código da ilha são dados distintos.
  * Objetivo : inserir e remover elementos em uma posição qualquer de um vetor,
  *            deslocando os demais elementos. Cada operação existe em duas
  *            versões: com laço (remover, inserir) e recursiva (remover_recursivo,
  *            inserir_recursivo). Todas devolvem o NOVO tamanho do vetor.
- * Entrada  : 1) a quantidade inicial de elementos (de 1 a 100);
- *            2) os elementos iniciais, separados por espaço ou Enter;
+ * Entrada  : 1) a quantidade inicial de escalas (de 1 a 100);
+ *            2) os códigos das ilhas, separados por espaço ou Enter;
  *            3) em seguida, uma opção do menu (0 a 5) e os dados que ela pedir
- *               (posição e, na inserção, o valor). As posições começam em 0.
- * Saída    : o vetor atualizado após cada operação.
+ *               (posição e, na inserção, código da ilha). A contagem começa em 0.
+ * Saída    : o roteiro atualizado após cada operação.
  * Exemplo  : Entrada:  5
  *                      10 20 30 40 50
- *                      3        (opcao do menu: inserir recursivo)
- *                      2        (posicao)
- *                      99       (valor)
- *            Saída:    Elemento inserido usando recursao!
- *                      Vetor: 10 20 99 30 40 50
+ *                      3        (opção de inserção recursiva)
+ *                      2        (posição)
+ *                      99       (código da ilha)
+ *                      0        (sair)
+ *            Saída:    Escala inserida usando recursao!
+ *                      Rota: 10 20 99 30 40 50
  */
 
 #include <iostream>
@@ -65,9 +69,9 @@ int inserir_recursivo(int n, int v[], int k, int x) {
 
 // Mostra os n elementos do vetor em uma linha.
 void mostrarVetor(const int v[], int n) {
-    cout << "Vetor: ";
+    cout << "Rota: ";
     if (n == 0) {
-        cout << "(vazio)";
+        cout << "(vazia)";
     }
     for (int i = 0; i < n; i++) {
         cout << v[i] << " ";
@@ -88,62 +92,62 @@ int lerInteiro(const char* descricao, int minimo, int maximo) {
 }
 
 int main() {
-    int v[MAX_ELEMENTOS];
-    int n = lerInteiro("Quantos elementos tem o vetor inicial", 1, MAX_ELEMENTOS);
+    int rota[MAX_ELEMENTOS];
+    int n = lerInteiro("Quantidade inicial de escalas", 1, MAX_ELEMENTOS);
 
-    cout << "Digite os " << n << " elementos do vetor (separados por espaco ou Enter): ";
+    cout << "Digite os " << n << " codigos das ilhas (separados por espaco ou Enter): ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> rota[i];
     }
-    cout << "Lembrete: as posicoes comecam em 0 (o 1o elemento esta na posicao 0)." << endl;
+    cout << "Lembrete: as posicoes comecam em 0 (a primeira escala esta na posicao 0)." << endl;
 
     int opcao;
     do {
         cout << endl;
-        cout << "========== MENU ==========" << endl;
-        cout << "1 - Inserir elemento" << endl;
-        cout << "2 - Remover elemento" << endl;
-        cout << "3 - Inserir elemento (recursivo)" << endl;
-        cout << "4 - Remover elemento (recursivo)" << endl;
-        cout << "5 - Mostrar vetor" << endl;
+        cout << "========== ROTA DO SUNNY ==========" << endl;
+        cout << "1 - Inserir escala" << endl;
+        cout << "2 - Remover escala" << endl;
+        cout << "3 - Inserir escala (recursivo)" << endl;
+        cout << "4 - Remover escala (recursivo)" << endl;
+        cout << "5 - Mostrar rota" << endl;
         cout << "0 - Sair" << endl;
         opcao = lerInteiro("Escolha uma opcao", 0, 5);
 
         if (opcao == 1 || opcao == 3) {                 // inserir
             if (n == MAX_ELEMENTOS) {
-                cout << "O vetor esta cheio (" << MAX_ELEMENTOS << " elementos): nao e possivel inserir." << endl;
+                cout << "A rota esta cheia (" << MAX_ELEMENTOS << " escalas)." << endl;
             } else {
                 int posicao = lerInteiro("Posicao onde deseja inserir", 0, n);
-                int valor;
-                cout << "Digite o valor a inserir: ";
-                cin >> valor;
+                int codigoIlha;
+                cout << "Codigo da ilha a inserir: ";
+                cin >> codigoIlha;
 
                 if (opcao == 1) {
-                    n = inserir(n, v, posicao, valor);
-                    cout << "Elemento inserido!" << endl;
+                    n = inserir(n, rota, posicao, codigoIlha);
+                    cout << "Escala inserida!" << endl;
                 } else {
-                    n = inserir_recursivo(n, v, posicao, valor);
-                    cout << "Elemento inserido usando recursao!" << endl;
+                    n = inserir_recursivo(n, rota, posicao, codigoIlha);
+                    cout << "Escala inserida usando recursao!" << endl;
                 }
-                mostrarVetor(v, n);
+                mostrarVetor(rota, n);
             }
         } else if (opcao == 2 || opcao == 4) {          // remover
             if (n == 0) {
-                cout << "O vetor esta vazio: nao ha elemento para remover." << endl;
+                cout << "A rota esta vazia. Nao ha escala para remover." << endl;
             } else {
-                int posicao = lerInteiro("Posicao do elemento que deseja remover", 0, n - 1);
+                int posicao = lerInteiro("Posicao da escala que deseja remover", 0, n - 1);
 
                 if (opcao == 2) {
-                    n = remover(n, v, posicao);
-                    cout << "Elemento removido!" << endl;
+                    n = remover(n, rota, posicao);
+                    cout << "Escala removida!" << endl;
                 } else {
-                    n = remover_recursivo(n, v, posicao);
-                    cout << "Elemento removido usando recursao!" << endl;
+                    n = remover_recursivo(n, rota, posicao);
+                    cout << "Escala removida usando recursao!" << endl;
                 }
-                mostrarVetor(v, n);
+                mostrarVetor(rota, n);
             }
         } else if (opcao == 5) {
-            mostrarVetor(v, n);
+            mostrarVetor(rota, n);
         }
     } while (opcao != 0);
 

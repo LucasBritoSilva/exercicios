@@ -1,27 +1,29 @@
 /*
  * Remover o último elemento de uma lista duplamente encadeada
  * ---------------------------------------------------------------------------
+ * Contexto : o Puffing Tom chegou a Water 7. Desengate o último vagão da
+ *            composição, partindo do primeiro.
  * Objetivo : percorre a lista até o último nó, desconecta esse nó e
  *            libera sua memória, preservando os anteriores.
  * Entrada  : nenhuma entrada pelo teclado; a lista inicial contém
  *            quatro inteiros fixos (4, 2, 8, 1).
- * Saída    : mostra "Antes:" com os quatro valores e "Depois:"
- *            com os três valores que permaneceram na lista.
+ * Saída    : a composição antes e depois de retirar o vagão de número 1,
+ *            que é o último da lista.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Depois: 4 2 8 
+ *            Saída:    Vagoes do Puffing Tom: 4 2 8 1
+ *                      Sem o ultimo vagao: 4 2 8
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int numeroVagao;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int numeroVagao) {
+    No* novo = new No{numeroVagao, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -34,7 +36,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->numeroVagao << " ";
     cout << "\n";
 }
 
@@ -46,7 +48,7 @@ void liberar(No*& inicio) {
     }
 }
 
-// Complexidade: O(n), pois percorre ate o ultimo no.
+// Complexidade: O(n), pois percorre até o último nó.
 void removerUltimo(No*& inicio) {
     if (inicio == nullptr) return;
     No* atual = inicio;
@@ -64,9 +66,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
+    cout << "Vagoes do Puffing Tom: "; mostrar(inicio);
     removerUltimo(inicio);
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Sem o ultimo vagao: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

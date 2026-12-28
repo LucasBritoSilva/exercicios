@@ -1,27 +1,29 @@
 /*
  * Remover o elemento de uma posição específica da lista
  * ---------------------------------------------------------------------------
+ * Contexto : o terceiro vagão do Puffing Tom precisa de reparos em Water 7.
+ *            O número do vagão e sua posição no trem são dados distintos.
  * Objetivo : localiza e remove o nó da terceira posição (contagem
  *            iniciada em 1), corrigindo os vínculos dos vizinhos.
  * Entrada  : nenhuma entrada pelo teclado; utiliza os inteiros fixos
  *            (4, 2, 8, 1) e a posição 3, definidos no código.
- * Saída    : exibe "Antes:" e "Depois:", demonstrando a retirada
- *            do valor 8, que ocupava a terceira posição.
+ * Saída    : a composição antes e depois de retirar o vagão de número 8,
+ *            que ocupa a terceira posição.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Depois: 4 2 1 
+ *            Saída:    Vagoes do Puffing Tom: 4 2 8 1
+ *                      Sem o terceiro vagao: 4 2 1
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int numeroVagao;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int numeroVagao) {
+    No* novo = new No{numeroVagao, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -34,7 +36,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->numeroVagao << " ";
     cout << "\n";
 }
 
@@ -46,7 +48,7 @@ void liberar(No*& inicio) {
     }
 }
 
-// Posicoes comecam em 1. Complexidade: O(n).
+// Posições começam em 1. Complexidade: O(n).
 void removerPosicao(No*& inicio, int posicao) {
     if (posicao < 1) return;
     No* atual = inicio;
@@ -68,9 +70,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
+    cout << "Vagoes do Puffing Tom: "; mostrar(inicio);
     removerPosicao(inicio, 3);
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Sem o terceiro vagao: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

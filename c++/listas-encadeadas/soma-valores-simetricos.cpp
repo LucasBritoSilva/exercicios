@@ -1,13 +1,17 @@
 /*
- * Soma os nós simétricos de uma lista com quantidade par de nós.
- * Entrada: quantidade par e os valores da lista.
- * Saída: lista com as somas, na ordem da primeira metade.
+ * Soma de nós simétricos — carga do Thousand Sunny
+ * Franky mede a carga dos compartimentos de bombordo a estibordo.
+ * Some o primeiro peso ao último, o segundo ao penúltimo e assim por
+ * diante. Guarde cada soma no nó correspondente da primeira metade.
+ * Entrada: quantidade par de compartimentos e pesos inteiros em kg.
+ * Saída: peso de cada par em kg, na ordem da primeira metade da lista.
+ * Exemplo: 6  12 8 10 5 7 20 -> 32 15 15
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int peso;
     No* proximo;
 };
 
@@ -34,7 +38,7 @@ No* somaSimetricos(No* inicio, int n) {
     No* p = inicio;
     No* q = anterior;
     while (p != nullptr && q != nullptr) {
-        p->valor += q->valor;
+        p->peso += q->peso;
         p = p->proximo;
         q = q->proximo;
     }
@@ -49,21 +53,21 @@ No* somaSimetricos(No* inicio, int n) {
 }
 
 int main() {
-    int n, valor;
+    int n, peso;
     No* inicio = nullptr;
     No* fim = nullptr;
 
-    cout << "Digite uma quantidade par de valores: ";
+    cout << "Digite uma quantidade par de compartimentos: ";
     cin >> n;
     if (n < 0 || n % 2 != 0) {
         cout << "Quantidade invalida." << endl;
         return 1;
     }
 
-    cout << "Digite os valores: ";
+    cout << "Pesos da carga em kg, de um lado ao outro do porao: ";
     for (int i = 0; i < n; i++) {
-        cin >> valor;
-        No* novo = new No{valor, nullptr};
+        cin >> peso;
+        No* novo = new No{peso, nullptr};
         if (inicio == nullptr) inicio = novo;
         else fim->proximo = novo;
         fim = novo;
@@ -71,7 +75,7 @@ int main() {
 
     inicio = somaSimetricos(inicio, n);
     for (No* p = inicio; p != nullptr; p = p->proximo)
-        cout << p->valor << " ";
+        cout << p->peso << " ";
     cout << endl;
 
     while (inicio != nullptr) {

@@ -1,15 +1,17 @@
 /*
  * Insertion Sort com contagem de deslocamentos
  * ---------------------------------------------------------------------------
+ * Contexto : no cais de Water 7, Franky quer ordenar as caixas por peso.
+ *            Conte cada deslocamento para a direita durante a ordenação.
  * Objetivo : ordenar números inteiros em ordem CRESCENTE com o Insertion Sort e
  *            contar os deslocamentos (quantas vezes um elemento foi empurrado
  *            uma casa para a direita para abrir espaço para a chave).
- * Entrada  : 1) a quantidade n de números (de 1 a 100);
- *            2) os n números inteiros, separados por espaço ou Enter.
+ * Entrada  : 1) a quantidade n de caixas (de 1 a 100);
+ *            2) os n pesos inteiros em kg, separados por espaço ou Enter.
  * Saída    : o vetor ordenado e o total de deslocamentos.
  * Exemplo  : Entrada:  5
- *                      5 4 3 2 1
- *            Saída:    Vetor ordenado: 1 2 3 4 5
+ *                      50 40 30 20 10
+ *            Saída:    Pesos em ordem crescente (kg): 10 20 30 40 50
  *                      Total de deslocamentos: 10
  */
 
@@ -40,25 +42,25 @@ int insertionSort(int v[], int n) {
 
 int main() {
     int n;
-    int v[MAX_ELEMENTOS];
+    int pesos[MAX_ELEMENTOS];
 
-    cout << "Quantos numeros deseja ordenar (1 a " << MAX_ELEMENTOS << ")? ";
+    cout << "Quantas caixas ha no cais (1 a " << MAX_ELEMENTOS << ")? ";
     while (!(cin >> n) || n < 1 || n > MAX_ELEMENTOS) {
         cin.clear();                                // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');                     // descarta o restante da linha
         cout << "Valor invalido. Digite uma quantidade de 1 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite os " << n << " numeros inteiros (separados por espaco ou Enter): ";
+    cout << "Digite os " << n << " pesos em kg (inteiros separados por espaco ou Enter): ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> pesos[i];
     }
 
-    int total = insertionSort(v, n);
+    int total = insertionSort(pesos, n);
 
-    cout << "Vetor ordenado: ";
+    cout << "Pesos em ordem crescente (kg): ";
     for (int i = 0; i < n; i++) {
-        cout << v[i] << " ";
+        cout << pesos[i] << " ";
     }
     cout << endl << "Total de deslocamentos: " << total << endl;
 

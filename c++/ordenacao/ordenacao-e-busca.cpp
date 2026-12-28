@@ -1,22 +1,25 @@
 /*
  * Ordenação e busca binária em um vetor
  * ---------------------------------------------------------------------------
+ * Contexto : Robin recebeu fichas numeradas da biblioteca de Ohara.
+ *            Para consultar uma ficha por busca binária, ela precisa
+ *            primeiro garantir que os códigos estejam em ordem.
  * Objetivo : ler um vetor, ordená-lo com o algoritmo escolhido (Bubble,
  *            Selection ou Insertion Sort) e depois procurar um número com
  *            busca binária. Se o vetor já estiver ordenado, a ordenação é
  *            dispensada.
  * Entrada  : 1) o algoritmo: 1 = Bubble, 2 = Selection, 3 = Insertion;
- *            2) a quantidade n de números (de 1 a 100);
- *            3) os n números inteiros, separados por espaço ou Enter;
- *            4) o número que deseja procurar.
- * Saída    : o vetor lido, o vetor ordenado e a posição do número procurado
+ *            2) a quantidade n de fichas (de 1 a 100);
+ *            3) os n códigos inteiros, separados por espaço ou Enter;
+ *            4) o código da ficha procurada.
+ * Saída    : o vetor lido, o vetor ordenado e a posição do código procurado
  *            (a contagem de posições começa em 0) ou aviso de que não existe.
  * Exemplo  : Entrada:  1
  *                      5
  *                      5 3 1 8 2
  *                      8
- *            Saída:    Vetor ordenado: 1 2 3 5 8
- *                      Numero 8 encontrado na posicao 4 (a contagem comeca em 0).
+ *            Saída:    Codigos ordenados: 1 2 3 5 8
+ *                      Codigo 8 encontrado na posicao 4 (a contagem comeca em 0).
  */
 
 #include <iostream>
@@ -109,8 +112,8 @@ void imprimir(int v[], int n) {
 }
 
 int main() {
-    int algoritmo, n, x;
-    int v[MAX_ELEMENTOS];
+    int algoritmo, n, codigo;
+    int codigos[MAX_ELEMENTOS];
 
     cout << "Escolha o algoritmo de ordenacao:" << endl;
     cout << "  1 - Bubble Sort" << endl;
@@ -123,44 +126,44 @@ int main() {
         cout << "Opcao invalida. Digite 1, 2 ou 3: ";
     }
 
-    cout << "Quantos numeros tem o vetor (1 a " << MAX_ELEMENTOS << ")? ";
+    cout << "Quantas fichas ha no arquivo de Ohara (1 a " << MAX_ELEMENTOS << ")? ";
     while (!(cin >> n) || n < 1 || n > MAX_ELEMENTOS) {
         cin.clear();
         cin.ignore(1000, '\n');
         cout << "Valor invalido. Digite uma quantidade de 1 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite os " << n << " numeros inteiros (separados por espaco ou Enter): ";
+    cout << "Digite os " << n << " codigos inteiros (separados por espaco ou Enter): ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> codigos[i];
     }
 
-    cout << "Vetor lido: ";
-    imprimir(v, n);
+    cout << "Codigos recebidos: ";
+    imprimir(codigos, n);
 
-    if (esta_ordenado(v, n)) {
-        cout << "O vetor ja estava ordenado; nenhuma ordenacao foi necessaria." << endl;
+    if (esta_ordenado(codigos, n)) {
+        cout << "Os codigos ja estavam em ordem. Busca liberada." << endl;
     } else if (algoritmo == 1) {
-        ordenar_bubble(v, n);
+        ordenar_bubble(codigos, n);
     } else if (algoritmo == 2) {
-        ordenar_selection(v, n);
+        ordenar_selection(codigos, n);
     } else {
-        ordenar_insertion(v, n);
+        ordenar_insertion(codigos, n);
     }
 
-    cout << "Vetor ordenado: ";
-    imprimir(v, n);
+    cout << "Codigos ordenados: ";
+    imprimir(codigos, n);
 
-    cout << "Digite o numero que deseja buscar: ";
-    cin >> x;
+    cout << "Codigo da ficha procurada: ";
+    cin >> codigo;
 
-    int posicao = busca_binaria(v, n, x);
+    int posicao = busca_binaria(codigos, n, codigo);
 
     if (posicao >= 0) {
-        cout << "Numero " << x << " encontrado na posicao " << posicao
+        cout << "Codigo " << codigo << " encontrado na posicao " << posicao
              << " (a contagem comeca em 0)." << endl;
     } else {
-        cout << "Numero " << x << " nao encontrado no vetor." << endl;
+        cout << "Codigo " << codigo << " nao encontrado no arquivo." << endl;
     }
 
     return 0;

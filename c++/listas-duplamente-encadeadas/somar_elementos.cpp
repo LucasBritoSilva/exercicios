@@ -1,28 +1,31 @@
 /*
  * Somar os valores de uma lista duplamente encadeada
  * ---------------------------------------------------------------------------
+ * Contexto : cada nó registra quantas caixas de suprimentos viajam em um
+ *            vagão do Puffing Tom. A estação de Water 7 precisa saber o
+ *            total de caixas antes de liberar a partida.
  * Objetivo : percorre todos os nós e acumula seus valores inteiros
  *            em uma variável long long, sem modificar a lista.
  * Entrada  : nenhuma entrada pelo teclado; o programa utiliza
  *            quatro inteiros fixos (4, 2, 8, 1).
- * Saída    : mostra a lista em "Antes:", o total em "Soma:" e
- *            a lista preservada em "Depois:".
+ * Saída    : a carga por vagão, o total de caixas e a carga original
+ *            preservada após a soma.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Soma: 15
- *                      Depois: 4 2 8 1 
+ *            Saída:    Caixas por vagao: 4 2 8 1
+ *                      Total de caixas: 15
+ *                      Carga apos a soma: 4 2 8 1
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int caixas;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int caixas) {
+    No* novo = new No{caixas, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -35,7 +38,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->caixas << " ";
     cout << "\n";
 }
 
@@ -51,7 +54,7 @@ void liberar(No*& inicio) {
 long long somarElementos(No* inicio) {
     long long soma = 0;
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        soma += atual->valor;
+        soma += atual->caixas;
     return soma;
 }
 
@@ -61,9 +64,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
-    cout << "Soma: " << somarElementos(inicio) << "\n";
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Caixas por vagao: "; mostrar(inicio);
+    cout << "Total de caixas: " << somarElementos(inicio) << "\n";
+    cout << "Carga apos a soma: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

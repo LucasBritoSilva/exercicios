@@ -1,27 +1,29 @@
 /*
  * Remover o segundo elemento de uma lista duplamente encadeada
  * ---------------------------------------------------------------------------
+ * Contexto : o segundo vagão do Puffing Tom vai ficar na estação de Water 7.
+ *            Reconecte os vagões vizinhos nos dois sentidos.
  * Objetivo : exclui o segundo nó, reconectando o primeiro ao terceiro
  *            nó e liberando a memória do elemento removido.
  * Entrada  : nenhuma entrada pelo teclado; a lista é inicializada
  *            no código com quatro inteiros (4, 2, 8, 1).
- * Saída    : mostra "Antes:" com a lista inicial e "Depois:" com
- *            a lista sem o segundo elemento, de valor 2.
+ * Saída    : a composição antes e depois de retirar o segundo vagão,
+ *            que tem o número 2.
  * Exemplo  : Entrada:  (nenhuma; a lista é inicializada no código)
- *            Saída:    Antes: 4 2 8 1 
- *                      Depois: 4 8 1 
+ *            Saída:    Vagoes do Puffing Tom: 4 2 8 1
+ *                      Sem o segundo vagao: 4 8 1
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int numeroVagao;
     No* anterior;
     No* proximo;
 };
 
-void inserirFim(No*& inicio, int valor) {
-    No* novo = new No{valor, nullptr, nullptr};
+void inserirFim(No*& inicio, int numeroVagao) {
+    No* novo = new No{numeroVagao, nullptr, nullptr};
     if (inicio == nullptr) {
         inicio = novo;
         return;
@@ -34,7 +36,7 @@ void inserirFim(No*& inicio, int valor) {
 
 void mostrar(No* inicio) {
     for (No* atual = inicio; atual != nullptr; atual = atual->proximo)
-        cout << atual->valor << " ";
+        cout << atual->numeroVagao << " ";
     cout << "\n";
 }
 
@@ -62,9 +64,9 @@ int main() {
     inserirFim(inicio, 2);
     inserirFim(inicio, 8);
     inserirFim(inicio, 1);
-    cout << "Antes: "; mostrar(inicio);
+    cout << "Vagoes do Puffing Tom: "; mostrar(inicio);
     removerSegundo(inicio);
-    cout << "Depois: "; mostrar(inicio);
+    cout << "Sem o segundo vagao: "; mostrar(inicio);
     liberar(inicio);
     return 0;
 }

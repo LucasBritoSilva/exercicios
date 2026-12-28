@@ -1,6 +1,8 @@
 /*
  * Converter texto para maiúsculas (linha por linha)
  * ---------------------------------------------------------------------------
+ * Contexto : os Chapéus de Palha vão afixar a convocação de Nami no convés.
+ *            Use letras sem acentos para a conversão com toupper.
  * Objetivo : exemplo de manipulação de arquivos com funções de string: grava uma
  *            frase em "minusculo.txt" com fputs, lê o arquivo linha por linha
  *            com fgets, converte cada linha para MAIÚSCULAS (toupper) e grava o
@@ -9,8 +11,8 @@
  * Entrada  : nenhuma. O programa cria sozinho o minusculo.txt.
  * Saída    : os arquivos minusculo.txt e maiusculo.txt, criados na pasta de onde
  *            o programa é executado, e uma mensagem de confirmação.
- * Exemplo  : minusculo.txt -> Meu segundo teste com arquivos
- *            maiusculo.txt -> MEU SEGUNDO TESTE COM ARQUIVOS
+ * Exemplo  : minusculo.txt -> Tripulacao do Sunny, todos a bordo!
+ *            maiusculo.txt -> TRIPULACAO DO SUNNY, TODOS A BORDO!
  */
 
 #include <cctype>      // toupper: transforma uma letra em maiúscula
@@ -47,8 +49,8 @@ void converterParaMaiusculo(FILE* entrada, FILE* saida) {
 }
 
 int main() {
-    // PARTE 1: gravar o texto original
-    if (!gravarTexto("minusculo.txt", "Meu segundo teste com arquivos\n")) {
+    // PARTE 1: gravar a convocação de Nami
+    if (!gravarTexto("minusculo.txt", "Tripulacao do Sunny, todos a bordo!\n")) {
         cout << "Erro ao criar minusculo.txt" << endl;
         return 1;
     }
@@ -72,6 +74,6 @@ int main() {
     fclose(entrada);
     fclose(saida);
 
-    cout << "Pronto! Veja o arquivo maiusculo.txt" << endl;
+    cout << "Recado para os Chapeus de Palha gravado em maiusculo.txt." << endl;
     return 0;
 }

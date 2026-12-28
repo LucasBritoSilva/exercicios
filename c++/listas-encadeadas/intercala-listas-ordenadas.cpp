@@ -1,22 +1,26 @@
 /*
- * Intercala duas listas ordenadas, reutilizando e consumindo seus nós.
- * Entrada: tamanhos e valores ordenados das duas listas.
- * Saída: lista resultante em ordem crescente.
+ * Intercalação de listas ordenadas — cartazes do East Blue e do West Blue
+ * A Marinha reúne os cartazes de dois mares. Intercale as recompensas em
+ * ordem crescente, consumindo as listas de origem e reutilizando seus nós.
+ * Entrada: para cada mar, quantidade de cartazes e recompensas já ordenadas
+ *          em milhões de berries. Comece pelo East Blue.
+ * Saída: uma lista ordenada com todas as recompensas, inclusive as repetidas.
+ * Exemplo: 3  10 30 50   2  20 30 -> 10 20 30 30 50
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int recompensa;
     No* proximo;
 };
 
 No* lerLista(int n) {
     No* inicio = nullptr;
     No* fim = nullptr;
-    for (int i = 0, valor; i < n; i++) {
-        cin >> valor;
-        No* novo = new No{valor, nullptr};
+    for (int i = 0, recompensa; i < n; i++) {
+        cin >> recompensa;
+        No* novo = new No{recompensa, nullptr};
         if (inicio == nullptr) inicio = novo;
         else fim->proximo = novo;
         fim = novo;
@@ -30,7 +34,7 @@ No* intercala(No* a, No* b) {
 
     while (a != nullptr && b != nullptr) {
         No* escolhido;
-        if (a->valor <= b->valor) {
+        if (a->recompensa <= b->recompensa) {
             escolhido = a;
             a = a->proximo;
         } else {
@@ -51,17 +55,17 @@ No* intercala(No* a, No* b) {
 
 int main() {
     int n, m;
-    cout << "Tamanho e valores ordenados da primeira lista: ";
+    cout << "East Blue - quantidade e recompensas em ordem crescente (milhoes): ";
     cin >> n;
-    No* a = lerLista(n);
+    No* eastBlue = lerLista(n);
 
-    cout << "Tamanho e valores ordenados da segunda lista: ";
+    cout << "West Blue - quantidade e recompensas em ordem crescente (milhoes): ";
     cin >> m;
-    No* b = lerLista(m);
+    No* westBlue = lerLista(m);
 
-    No* resultado = intercala(a, b);
+    No* resultado = intercala(eastBlue, westBlue);
     for (No* p = resultado; p != nullptr; p = p->proximo)
-        cout << p->valor << " ";
+        cout << p->recompensa << " ";
     cout << endl;
 
     while (resultado != nullptr) {

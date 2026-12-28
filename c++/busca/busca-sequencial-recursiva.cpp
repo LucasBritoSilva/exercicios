@@ -1,16 +1,18 @@
 /*
  * Busca sequencial recursiva
  * ---------------------------------------------------------------------------
+ * Contexto : Nami consulta o diário do Going Merry para localizar a primeira
+ *            visita a um porto. Cada escala ocupa uma posição do vetor.
  * Objetivo : procurar x em v[i..n-1] de forma recursiva, examinando um
  *            elemento por chamada, da esquerda para a direita. Devolve a
  *            posição da PRIMEIRA ocorrência de x ou -1 se x não existir.
  *            Não exige que o vetor esteja ordenado.
- * Entrada  : o número x que deseja procurar (o vetor está fixo no código:
- *            4 8 15 16 23 42).
- * Saída    : a posição em que x foi encontrado (a contagem começa em 0) ou
- *            aviso de que ele não está no vetor.
- * Exemplo  : Entrada: 23  ->  23 foi encontrado na posicao 4.
- *            Entrada: 99  ->  99 nao foi encontrado no vetor.
+ * Entrada  : o código x de um porto. O diário contém a sequência fixa
+ *            4 8 15 16 23 42.
+ * Saída    : a posição da primeira visita (a contagem começa em 0) ou
+ *            aviso de que o porto não aparece no diário.
+ * Exemplo  : 23 -> 23 foi encontrado na posicao 4 (a contagem comeca em 0).
+ *            99 -> 99 nao foi encontrado no diario.
  */
 
 #include <iostream>
@@ -30,25 +32,25 @@ int busca_sequencial_recursiva(int v[], int n, int x, int i) {
 }
 
 int main() {
-    int v[] = {4, 8, 15, 16, 23, 42};
+    int portos[] = {4, 8, 15, 16, 23, 42};
     int n = 6;
-    int x;
+    int codigo;
 
-    cout << "Vetor: ";
+    cout << "Diario do Going Merry (codigos dos portos): ";
     for (int i = 0; i < n; i++) {
-        cout << v[i] << " ";
+        cout << portos[i] << " ";
     }
     cout << endl;
 
-    cout << "Digite o numero que deseja procurar: ";
-    cin >> x;
+    cout << "Codigo do porto procurado: ";
+    cin >> codigo;
 
-    int posicao = busca_sequencial_recursiva(v, n, x, 0);   // começa pela posição 0
+    int posicao = busca_sequencial_recursiva(portos, n, codigo, 0);   // começa pela posição 0
 
     if (posicao >= 0) {
-        cout << x << " foi encontrado na posicao " << posicao << " (a contagem comeca em 0)." << endl;
+        cout << codigo << " foi encontrado na posicao " << posicao << " (a contagem comeca em 0)." << endl;
     } else {
-        cout << x << " nao foi encontrado no vetor." << endl;
+        cout << codigo << " nao foi encontrado no diario." << endl;
     }
 
     return 0;

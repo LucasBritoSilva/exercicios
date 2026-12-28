@@ -1,14 +1,16 @@
 /*
  * Bubble Sort com contagem de trocas
  * ---------------------------------------------------------------------------
+ * Contexto : no cais de Water 7, Franky quer ordenar as caixas por peso.
+ *            Conte cada troca de vizinhos durante a ordenação.
  * Objetivo : ordenar números inteiros em ordem CRESCENTE com o Bubble Sort
  *            (com parada antecipada) e contar quantas trocas foram feitas.
- * Entrada  : 1) a quantidade n de números (de 1 a 100);
- *            2) os n números inteiros, separados por espaço ou Enter.
+ * Entrada  : 1) a quantidade n de caixas (de 1 a 100);
+ *            2) os n pesos inteiros em kg, separados por espaço ou Enter.
  * Saída    : o vetor ordenado e o total de trocas realizadas.
  * Exemplo  : Entrada:  5
- *                      5 4 3 2 1
- *            Saída:    Vetor ordenado: 1 2 3 4 5
+ *                      50 40 30 20 10
+ *            Saída:    Pesos em ordem crescente (kg): 10 20 30 40 50
  *                      Trocas: 10
  */
 
@@ -45,25 +47,25 @@ int bubbleSort(int v[], int n) {
 
 int main() {
     int n;
-    int v[MAX_ELEMENTOS];
+    int pesos[MAX_ELEMENTOS];
 
-    cout << "Quantos numeros deseja ordenar (1 a " << MAX_ELEMENTOS << ")? ";
+    cout << "Quantas caixas ha no cais (1 a " << MAX_ELEMENTOS << ")? ";
     while (!(cin >> n) || n < 1 || n > MAX_ELEMENTOS) {
         cin.clear();                                // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');                     // descarta o restante da linha
         cout << "Valor invalido. Digite uma quantidade de 1 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite os " << n << " numeros inteiros (separados por espaco ou Enter): ";
+    cout << "Digite os " << n << " pesos em kg (inteiros separados por espaco ou Enter): ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> pesos[i];
     }
 
-    int totalTrocas = bubbleSort(v, n);
+    int totalTrocas = bubbleSort(pesos, n);
 
-    cout << "Vetor ordenado: ";
+    cout << "Pesos em ordem crescente (kg): ";
     for (int i = 0; i < n; i++) {
-        cout << v[i] << " ";
+        cout << pesos[i] << " ";
     }
     cout << endl << "Trocas: " << totalTrocas << endl;
 

@@ -1,17 +1,20 @@
 /*
  * Dois maiores elementos de um vetor (retorno por ponteiros)
  * ---------------------------------------------------------------------------
+ * Contexto : a Cross Guild recebeu cartazes de marinheiros e quer destacar
+ *            as duas maiores recompensas. Cada cartaz conta uma vez, mesmo
+ *            se houver empate. Os valores do exemplo são fictícios.
  * Objetivo : ler uma quantidade de números, guardá-los em um vetor e descobrir
  *            o maior e o segundo maior. A função dois_maiores() devolve os dois
  *            resultados por meio de ponteiros. Valores repetidos contam como
  *            elementos diferentes (em 9 9 3, o maior e o segundo maior são 9).
- * Entrada  : 1) a quantidade n de números (de 2 a 100);
- *            2) os n números inteiros, separados por espaço ou Enter.
- * Saída    : o maior número e o segundo maior número.
+ * Entrada  : 1) a quantidade n de cartazes (de 2 a 100);
+ *            2) os n valores inteiros em milhões de berries.
+ * Saída    : as duas maiores recompensas em milhões de berries.
  * Exemplo  : Entrada:  4
- *                      3 9 7 5
- *            Saída:    O maior numero eh: 9
- *                      O segundo maior numero eh: 7
+ *                      30 90 70 50
+ *            Saída:    Maior recompensa: 90
+ *                      Segunda maior recompensa: 70
  */
 
 #include <iostream>
@@ -42,24 +45,24 @@ void dois_maiores(int n, int v[], int* maior, int* segundo) {
 }
 
 int main() {
-    int n, v[MAX_ELEMENTOS], maior, segundo;
+    int n, recompensas[MAX_ELEMENTOS], maior, segundo;
 
-    cout << "Digite a quantidade de numeros (2 a " << MAX_ELEMENTOS << "): ";
+    cout << "Quantidade de cartazes (2 a " << MAX_ELEMENTOS << "): ";
     while (!(cin >> n) || n < 2 || n > MAX_ELEMENTOS) {
         cin.clear();                    // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');         // descarta o restante da linha
         cout << "Quantidade invalida. Digite um valor de 2 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite os " << n << " numeros inteiros (separados por espaco ou Enter): ";
+    cout << "Digite as " << n << " recompensas em milhoes de berries: ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> recompensas[i];
     }
 
-    dois_maiores(n, v, &maior, &segundo);   // passa o endereço das variáveis que receberão o resultado
+    dois_maiores(n, recompensas, &maior, &segundo);   // passa os endereços dos dois resultados
 
-    cout << "O maior numero eh: " << maior << endl;
-    cout << "O segundo maior numero eh: " << segundo << endl;
+    cout << "Maior recompensa: " << maior << endl;
+    cout << "Segunda maior recompensa: " << segundo << endl;
 
     return 0;
 }

@@ -1,18 +1,20 @@
 /*
  * Verifica se um vetor está ordenado
  * ---------------------------------------------------------------------------
+ * Contexto : Robin confere os códigos das fichas de uma caixa de Ohara.
+ *            Cópias da mesma ficha têm o mesmo código e podem ficar juntas.
  * Objetivo : ler um vetor de inteiros e informar se os elementos estão em
  *            ordem crescente (cada elemento é maior ou igual ao anterior).
- * Entrada  : 1) a quantidade n de números (de 1 a 100);
- *            2) os n números inteiros, separados por espaço ou Enter.
+ * Entrada  : 1) a quantidade n de fichas (de 1 a 100);
+ *            2) os n códigos inteiros, separados por espaço ou Enter.
  * Saída    : "ORDENADO" ou "NAO ORDENADO".
  * Exemplo  : Entrada:  3
- *                      1 2 3
- *            Saída:    Resultado: ORDENADO (ordem crescente)
+ *                      12 12 30
+ *            Saída:    Arquivo de Ohara: ORDENADO (ordem crescente)
  *
  *            Entrada:  3
- *                      1 3 2
- *            Saída:    Resultado: NAO ORDENADO
+ *                      12 30 12
+ *            Saída:    Arquivo de Ohara: NAO ORDENADO
  */
 
 #include <iostream>
@@ -32,24 +34,24 @@ bool verifica(int v[], int n) {
 
 int main() {
     int n;
-    int v[MAX_ELEMENTOS];
+    int codigos[MAX_ELEMENTOS];
 
-    cout << "Quantos numeros tem o vetor (1 a " << MAX_ELEMENTOS << ")? ";
+    cout << "Quantas fichas ha na caixa de Ohara (1 a " << MAX_ELEMENTOS << ")? ";
     while (!(cin >> n) || n < 1 || n > MAX_ELEMENTOS) {
         cin.clear();                                // limpa o estado de erro (ex.: digitou letras)
         cin.ignore(1000, '\n');                     // descarta o restante da linha
         cout << "Valor invalido. Digite uma quantidade de 1 a " << MAX_ELEMENTOS << ": ";
     }
 
-    cout << "Digite os " << n << " numeros inteiros (separados por espaco ou Enter): ";
+    cout << "Digite os " << n << " codigos inteiros (separados por espaco ou Enter): ";
     for (int i = 0; i < n; i++) {
-        cin >> v[i];
+        cin >> codigos[i];
     }
 
-    if (verifica(v, n)) {
-        cout << "Resultado: ORDENADO (ordem crescente)" << endl;
+    if (verifica(codigos, n)) {
+        cout << "Arquivo de Ohara: ORDENADO (ordem crescente)" << endl;
     } else {
-        cout << "Resultado: NAO ORDENADO" << endl;
+        cout << "Arquivo de Ohara: NAO ORDENADO" << endl;
     }
 
     return 0;

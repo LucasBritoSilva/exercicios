@@ -1,13 +1,16 @@
 /*
- * Inverte a ordem dos nós de uma lista.
- * Entrada: quantidade de valores e os valores.
- * Saída: lista invertida.
+ * Inversão de uma lista — viagem de volta do Polar Tang
+ * Law registrou as escalas dos Piratas Heart na ida. Inverta os vínculos
+ * entre os nós para ler o roteiro de volta, da última ilha até a primeira.
+ * Entrada: quantidade de escalas e códigos das ilhas na ordem da ida.
+ * Saída: códigos na ordem inversa.
+ * Exemplo: 4  6 11 3 8 -> 8 3 11 6
  */
 #include <iostream>
 using namespace std;
 
 struct No {
-    int valor;
+    int codigoIlha;
     No* proximo;
 };
 
@@ -25,28 +28,28 @@ No* inverter(No* inicio) {
 }
 
 int main() {
-    int n, valor;
-    No* inicio = nullptr;
+    int n, codigoIlha;
+    No* rota = nullptr;
     No* fim = nullptr;
 
-    cout << "Quantidade de valores: ";
+    cout << "Quantidade de escalas e codigos das ilhas na ida: ";
     cin >> n;
     for (int i = 0; i < n; i++) {
-        cin >> valor;
-        No* novo = new No{valor, nullptr};
-        if (inicio == nullptr) inicio = novo;
+        cin >> codigoIlha;
+        No* novo = new No{codigoIlha, nullptr};
+        if (rota == nullptr) rota = novo;
         else fim->proximo = novo;
         fim = novo;
     }
 
-    inicio = inverter(inicio);
-    for (No* p = inicio; p != nullptr; p = p->proximo)
-        cout << p->valor << " ";
+    rota = inverter(rota);
+    for (No* p = rota; p != nullptr; p = p->proximo)
+        cout << p->codigoIlha << " ";
     cout << endl;
 
-    while (inicio != nullptr) {
-        No* removido = inicio;
-        inicio = inicio->proximo;
+    while (rota != nullptr) {
+        No* removido = rota;
+        rota = rota->proximo;
         delete removido;
     }
     return 0;

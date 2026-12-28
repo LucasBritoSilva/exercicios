@@ -1,20 +1,22 @@
 /*
  * Mesclar dois arquivos de texto, palavra por palavra
  * ---------------------------------------------------------------------------
+ * Contexto : Usopp dividiu uma mensagem entre dois arquivos. O primeiro
+ *            guarda as palavras de ordem ímpar, e o segundo, as de ordem par.
  * Objetivo : exemplo de manipulação de arquivos (Exemplo 2 da série): pega uma
  *            palavra de arquivo1.txt, uma de arquivo2.txt, e assim por diante,
  *            gravando tudo em mesclado.txt. Quando um dos arquivos acaba, as
  *            palavras que sobraram do outro são copiadas no final.
+ *            Use palavras de até 29 bytes, sem acentos no exemplo.
  * Preparo  : crie arquivo1.txt e arquivo2.txt na MESMA pasta de onde o programa
- *            será executado. Exemplo no terminal:
- *                echo um tres cinco > arquivo1.txt
- *                echo dois quatro > arquivo2.txt
+ *            será executado. Use uma linha de texto em cada arquivo, como
+ *            no exemplo abaixo.
  * Entrada  : nenhuma digitada; o programa lê os dois arquivos.
  * Saída    : o arquivo mesclado.txt (palavras separadas por espaço) e a
- *            mensagem "Arquivo mesclado!".
- * Exemplo  : arquivo1.txt = "um tres cinco"
- *            arquivo2.txt = "dois quatro"
- *            mesclado.txt = "um dois tres quatro cinco"
+ *            mensagem "Mensagem reconstruida em mesclado.txt!".
+ * Exemplo  : arquivo1.txt = "Zoro perdeu porto."
+ *            arquivo2.txt = "se no"
+ *            mesclado.txt = "Zoro se perdeu no porto."
  */
 
 #include <cstdio>      // fopen, fclose, fscanf, fprintf
@@ -31,12 +33,12 @@ int main() {
     char palavra2[TAM_PALAVRA];
     int ok1, ok2;                                // guardam o resultado do fscanf
 
-    // 1) Abrir os dois arquivos de entrada para LER
+    // 1) Abrir os dois fragmentos da mensagem para LER
     arq1 = fopen("arquivo1.txt", "r");
     arq2 = fopen("arquivo2.txt", "r");
     if (arq1 == nullptr || arq2 == nullptr) {
         cout << "Nao consegui abrir arquivo1.txt e/ou arquivo2.txt." << endl;
-        cout << "Crie os dois na pasta atual (ex.: echo um tres cinco > arquivo1.txt) e execute de novo." << endl;
+        cout << "Salve as duas partes da mensagem na pasta atual e execute de novo." << endl;
         if (arq1 != nullptr) {
             fclose(arq1);
         }
@@ -86,6 +88,6 @@ int main() {
     fclose(arq2);
     fclose(saida);
 
-    cout << "Arquivo mesclado!" << endl;
+    cout << "Mensagem reconstruida em mesclado.txt!" << endl;
     return 0;
 }
