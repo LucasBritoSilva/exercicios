@@ -55,6 +55,24 @@ INSERT INTO pontuacoes VALUES
     (68, 3, 150.00),
     (69, 6, 350.00);
 
-
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    clubes.nome,
+    COUNT(pontuacoes.codigo),
+    SUM(pontuacoes.pontos)
+FROM clubes
+INNER JOIN pontuacoes
+    ON clubes.codigo = pontuacoes.clube_id
+GROUP BY clubes.codigo, clubes.nome;
+
+SELECT
+    clubes.nome,
+    COUNT(pontuacoes.codigo),
+    SUM(pontuacoes.pontos)
+FROM clubes
+INNER JOIN pontuacoes
+    ON clubes.codigo = pontuacoes.clube_id
+GROUP BY clubes.codigo, clubes.nome
+ORDER BY SUM(pontuacoes.pontos) DESC, clubes.nome ASC;
