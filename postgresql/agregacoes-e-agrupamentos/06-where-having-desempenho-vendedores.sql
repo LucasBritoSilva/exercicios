@@ -52,3 +52,16 @@ INSERT INTO vendas VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    vendedor,
+    COUNT(*) AS quantidade_vendas,
+    SUM(valor) AS faturamento,
+    AVG(valor) AS ticket_medio
+FROM vendas
+WHERE situacao = 'Concluída'
+    AND data_venda >= '2026-03-01'
+    AND data_venda < '2026-04-01'
+GROUP BY vendedor
+HAVING COUNT(*) >= 3
+    AND SUM(valor) >= 2000;
