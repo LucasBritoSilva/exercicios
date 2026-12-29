@@ -75,3 +75,32 @@ INSERT INTO itens_pedido VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    pedidos.codigo,
+    divisoes.nome,
+    produtos.nome,
+    itens_pedido.quantidade,
+    itens_pedido.preco_unitario
+FROM itens_pedido
+INNER JOIN pedidos
+ON itens_pedido.pedido_id = pedidos.codigo
+INNER JOIN divisoes
+ON divisoes.codigo = pedidos.divisao_id
+INNER JOIN produtos
+ON itens_pedido.produto_id = produtos.codigo
+
+SELECT
+    pedidos.codigo,
+    divisoes.nome,
+    produtos.nome,
+    itens_pedido.quantidade,
+    itens_pedido.preco_unitario
+FROM itens_pedido
+INNER JOIN pedidos
+ON itens_pedido.pedido_id = pedidos.codigo
+INNER JOIN divisoes
+ON divisoes.codigo = pedidos.divisao_id
+INNER JOIN produtos
+ON itens_pedido.produto_id = produtos.codigo
+WHERE itens_pedido.pedido_id = '502'
