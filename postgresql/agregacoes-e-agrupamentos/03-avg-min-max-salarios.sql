@@ -39,3 +39,15 @@ INSERT INTO funcionarios VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT 
+    AVG(salario) AS "Preço Médio",
+    MIN(salario) AS "Menor Preço",
+    MAX(salario) AS "Maior Preço"
+FROM funcionarios;
+
+SELECT 
+    AVG(salario) AS "Preço Médio",
+    MIN(salario) AS "Menor Preço",
+    MAX(salario) AS "Maior Preço"
+FROM funcionarios WHERE departamento = 'Logística';
