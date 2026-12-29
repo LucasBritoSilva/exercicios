@@ -51,3 +51,21 @@ INSERT INTO deposito_shiganshina VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    deposito_trost.codigo,
+    deposito_trost.descricao,
+    deposito_shiganshina.codigo,
+    deposito_shiganshina.descricao
+FROM deposito_trost
+RIGHT JOIN deposito_shiganshina
+    ON deposito_trost.codigo = deposito_shiganshina.codigo;
+
+SELECT
+    deposito_trost.codigo,
+    deposito_trost.descricao,
+    deposito_shiganshina.codigo,
+    deposito_shiganshina.descricao
+FROM deposito_trost
+FULL JOIN deposito_shiganshina
+    ON deposito_trost.codigo = deposito_shiganshina.codigo;
