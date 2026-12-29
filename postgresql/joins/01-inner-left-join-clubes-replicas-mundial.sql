@@ -55,3 +55,15 @@ INSERT INTO replicas VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT DISTINCT *
+FROM clubes
+INNER JOIN replicas
+ON clubes.codigo = replicas.clube_id
+ORDER BY clube_id
+
+SELECT DISTINCT *
+FROM clubes
+LEFT JOIN replicas
+ON clubes.codigo = replicas.clube_id
+ORDER BY clube_id
