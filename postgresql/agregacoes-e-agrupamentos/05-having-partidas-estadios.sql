@@ -41,3 +41,10 @@ INSERT INTO partidas VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT 
+    estadio,
+    COUNT(*)
+FROM partidas
+GROUP BY estadio
+HAVING COUNT(*) >= 3;
