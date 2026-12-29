@@ -42,3 +42,11 @@ INSERT INTO clientes VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT COUNT(*) FROM clientes
+
+SELECT COUNT(*) FROM clientes WHERE situacao = 'Ativo'
+
+SELECT COUNT(telefone) FROM clientes
+
+SELECT COUNT(DISTINCT cidade) FROM clientes

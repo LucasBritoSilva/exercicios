@@ -40,3 +40,9 @@ INSERT INTO vendas VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT SUM(valor) FROM vendas
+
+SELECT SUM(valor) FROM vendas WHERE situacao = 'Concluída'
+
+SELECT SUM(valor) FROM vendas WHERE situacao = 'Cancelada'
