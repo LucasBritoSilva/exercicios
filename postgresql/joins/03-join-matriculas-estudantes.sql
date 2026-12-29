@@ -62,3 +62,26 @@ INSERT INTO matriculas VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    alunos.nome,
+    cursos.nome,
+    matriculas.data_matricula,
+    matriculas.situacao
+FROM matriculas
+INNER JOIN alunos
+    ON matriculas.aluno_id = alunos.codigo
+INNER JOIN cursos
+    ON matriculas.curso_id = cursos.codigo
+
+SELECT
+    alunos.nome,
+    cursos.nome,
+    matriculas.data_matricula,
+    matriculas.situacao
+FROM matriculas
+INNER JOIN alunos
+    ON matriculas.aluno_id = alunos.codigo
+INNER JOIN cursos
+    ON matriculas.curso_id = cursos.codigo
+WHERE cursos.nome = 'Fotografia';
