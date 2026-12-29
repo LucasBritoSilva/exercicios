@@ -44,3 +44,12 @@ INSERT INTO atuacoes VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    jogador,
+    COUNT(*) AS partidas,
+    SUM(distancia_m) AS distancia_total,
+    AVG(distancia_m) AS distancia_media,
+    MAX(distancia_m) AS maior_distancia
+FROM atuacoes
+GROUP BY jogador;
