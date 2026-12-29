@@ -94,3 +94,54 @@ INSERT INTO itens_pedido VALUES
 
 -- RESOLUÇÃO
 -- Escreva sua solução abaixo.
+
+SELECT
+    *
+FROM pedidos
+WHERE data_pedido >= '2026-03-01' AND data_pedido <= '2026-03-31' AND situacao = 'Concluído'
+
+
+SELECT
+    categorias.nome AS "Nome",
+    SUM(itens_pedido.quantidade) AS "Quantidade",
+    SUM(itens_pedido.quantidade * itens_pedido.preco_unitario) AS "Faturamento"
+FROM categorias
+INNER JOIN produtos
+    ON categorias.codigo = produtos.categoria_id
+INNER JOIN itens_pedido
+    ON produtos.codigo = itens_pedido.produto_id
+INNER JOIN pedidos
+    ON itens_pedido.pedido_id = pedidos.codigo
+WHERE pedidos.situacao = 'Concluído'
+GROUP BY categorias.codigo, categorias.nome;
+
+
+SELECT
+    categorias.nome
+FROM categorias
+INNER JOIN produtos
+    ON categorias.codigo = produtos.categoria_id
+INNER JOIN itens_pedido
+    ON produtos.codigo = itens_pedido.produto_id
+INNER JOIN pedidos
+    ON pedidos.codigo = itens_pedido.pedido_id
+WHERE pedidos.situacao = 'Concluído'
+GROUP BY categorias.nome
+HAVING SUM(itens_pedido.quantidade) >= 10
+    AND SUM(itens_pedido.quantidade * itens_pedido.preco_unitario) >= 1000
+
+
+SELECT
+    produtos.nome,
+    categorias.nome,
+    SUM(itens_pedido.quantidade * itens_pedido.preco_unitario)
+FROM produtos
+INNER JOIN categorias
+    ON categorias.codigo = produtos.categoria_id
+INNER JOIN itens_pedido
+    ON produtos.codigo = itens_pedido.produto_id
+INNER JOIN pedidos
+    ON pedidos.codigo = itens_pedido.pedido_id
+WHERE pedidos.situacao = 'Concluído'
+GROUP BY produtos.codigo, produtos.nome, categorias.nome
+ORDER BY SUM(itens_pedido.quantidade * itens_pedido.preco_unitario) DESC;
